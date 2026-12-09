@@ -221,7 +221,7 @@ SEO = {
   "/guides/auto-repair",
   "/guides/alterations"
  ],
- "site": "https://business-buddy.anvil.app",
+ "site": "https://businessbuddy.yourupskill.com",
  "updated": "2026-11-21",
  "icon": "icon-512.png",
  "colors": {

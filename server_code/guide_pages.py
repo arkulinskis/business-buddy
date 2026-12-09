@@ -15,7 +15,7 @@ import anvil.server
 
 from .kb_pages import KB
 
-SITE = "https://business-buddy.anvil.app"
+SITE = "https://businessbuddy.yourupskill.com"
 E = html.escape
 DIFF = ["", "Easy start", "Approachable", "Moderate", "Demanding", "Expert"]
 GUIDES = {g["slug"]: g for g in KB["guides"]}

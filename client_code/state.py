@@ -141,7 +141,7 @@ def feedback():
         window.open("https://prepsto.com/#f/zgumsku", "_blank", "noopener")
 
 
-SITE = "https://business-buddy.anvil.app"  # the public address shared links use (crawlable /guides pages, #shared plans)
+SITE = "https://businessbuddy.yourupskill.com"  # the public address shared links use (crawlable /guides pages, #shared plans)
 
 
 def copy_text(text, title="Copy this link"):

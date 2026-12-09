@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** How to open a small business in Montréal, step by step: barber shop, bakery, café, cleaning, trades and more. Permits, taxes, costs and a personal launch plan.
-**Live:** https://business-buddy.anvil.app · **Repo:** github.com/arkulinskis/business-buddy · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://businessbuddy.yourupskill.com · **Repo:** github.com/arkulinskis/business-buddy · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `business-buddy/.claude/skills/businessbuddy/SKILL.md`
 
 ## How to change it
