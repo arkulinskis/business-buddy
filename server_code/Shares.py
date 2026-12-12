@@ -122,11 +122,8 @@ def drop_for_plan(plan_row):
     tbl = _table()
     if tbl is None:
         return
-    try:
-        for s in tbl.search(plan=plan_row):
-            s.delete()
-    except Exception:
-        pass
+    for s in tbl.search(plan=plan_row):  # an error here must stop the plan delete, not leave live links behind
+        s.delete()
 
 
 @anvil.server.callable

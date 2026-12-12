@@ -28,6 +28,8 @@ class BudgetRow(BudgetRowTemplate):
         r = self.item["row"]
         r["label"] = self.label_box.text or ""
         r["amount"] = bb.number(self.amount_box.text)
+        if (self.amount_box.text or "").strip() and not any(ch.isdigit() for ch in self.amount_box.text):
+            state.toast("The amount for \u201c%s\u201d isn't a number, so it counts as $0." % (r["label"] or "Item"), "error")
         r["kind"] = self.kind_box.selected_value or "once"
         self.host.budget_changed()
 

@@ -144,8 +144,13 @@ def days_until(iso):
 
 
 def number(text):
-    """A number typed in a field ('1 200', '$35'); 0 when it isn't one."""
-    keep = "".join(ch for ch in str(text if text is not None else "") if ch.isdigit() or ch in ".-")
+    """A number typed in a field ('1 200', '$35', '12,50'); 0 when it isn't one."""
+    s = str(text if text is not None else "").strip()
+    i = s.rfind(",")
+    tail = s[i + 1:].strip()
+    if i >= 0 and "." not in s and 1 <= len(tail) <= 2 and tail.isdigit():
+        s = s[:i] + "." + tail  # French decimal comma ('1 200,50', '12,5'); '1,200' stays a thousands separator
+    keep = "".join(ch for ch in s if ch.isdigit() or ch in ".-")
     try:
         return float(keep) if keep not in ("", "-", ".") else 0.0
     except ValueError:
