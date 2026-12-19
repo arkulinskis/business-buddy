@@ -1,9 +1,220 @@
 <anvil-form layout="Business_Buddy.Layouts.Shell">
   <anvil-block slot="content">
-    <div class="page-landing">
+    <div class="page-landing lpc-root">
+<style>
+/* Round C restyle: handbook style 06 Enterprise / Productivity, palette B Carbon-inspired.
+   BG var(--c-bg), Surface var(--c-surface), Text var(--c-ink), Primary var(--c-brand), Accent var(--c-muted). 4/8 px grid, 4 px radius, 1 px dividers.
+   Colours are the app tokens, so the landing follows the light and dark themes. */
+/* The palette, fonts, header and footer come from the app theme (theme/assets/app.css), light and dark. */
+.lpc-root { --lpc-mono: var(--font-mono); }
+
+/* ---- shared reset of the old landing look */
+.lpc-root { font: 400 15px/1.5 var(--font-body); color: var(--c-ink); }
+.lpc-root .ui-wrap { max-width: 1312px; padding: 0 16px; }
+.lpc-root h1, .lpc-root h2, .lpc-root h3 { font-family: var(--font-body); color: var(--c-ink); letter-spacing: 0; text-wrap: balance; }
+.lpc-root h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 400; line-height: 1.25; margin: 0 0 8px; }
+.lpc-root h3 { font-size: .9375rem; font-weight: 600; line-height: 1.4; margin: 0 0 4px; }
+.lpc-root .muted { color: var(--c-muted); }
+.lpc-root .ic { width: 20px; height: 20px; }
+.lpc-root .ui-btn { border-radius: 0; box-shadow: none; font: 500 .9375rem/1 var(--font-body); letter-spacing: .01em; min-height: 48px; padding: 0 56px 0 16px;
+  justify-content: space-between; gap: 16px; position: relative; border: 1px solid var(--c-brand); background: transparent; color: var(--c-brand); transition: background 120ms ease-out, color 120ms ease-out; }
+.lpc-root .ui-btn .ic { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; }
+.lpc-root .ui-btn:hover { background: var(--c-brand); color: var(--c-brand-ink); transform: none; }
+.lpc-root .ui-btn.primary { background: var(--c-brand); color: var(--c-brand-ink); border-color: var(--c-brand); }
+.lpc-root .ui-btn.primary:hover { background: var(--c-brand-hover); border-color: var(--c-brand-hover); opacity: 1; }
+.lpc-root .ui-btn:focus-visible, .lpc-root a:focus-visible, .lpc-root summary:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 2px; box-shadow: inset 0 0 0 1px var(--c-surface); }
+/* design-ok: kicker-eyebrow, side-tab (approved round-C proposal: Carbon mono labels and selected-row bar) */
+.lpc-root .lpc-eyebrow { font: 500 .75rem/1.3 var(--lpc-mono); letter-spacing: .04em; color: var(--c-muted); margin: 0 0 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lpc-root .lpc-eyebrow b { color: var(--c-brand); font-weight: 500; } /* design-ok: kicker-eyebrow */
+.lpc-root .lp-section { padding: 0 0 40px; }
+.lpc-root .lp-head { text-align: left; max-width: none; margin: 0; }
+.lpc-root .lpc-faqhead p { margin: 0; font-size: .9375rem; }
+.lpc-root .lpc-sechead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--c-line); padding: 0 0 12px; margin: 0 0 0; flex-wrap: wrap; }
+.lpc-root .lpc-sechead p { margin: 0; color: var(--c-muted); max-width: 44em; font-size: .9375rem; }
+.lpc-root .lpc-count { font: 400 .75rem/1 var(--lpc-mono); color: var(--c-muted); border: 1px solid var(--c-line-strong); padding: 6px 8px; white-space: nowrap; }
+
+/* ---- hero: page title + workspace window */
+.lpc-root .lp-hero { padding: 0 0 32px; background: var(--c-surface); border-bottom: 1px solid var(--c-line); margin-bottom: 40px; }
+.lpc-root .lpc-crumbs { max-width: 1312px; margin: 0 auto; padding: 12px 16px; font: 400 .75rem/1.3 var(--font-body); color: var(--c-muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.lpc-root .lpc-crumbs span + span::before { content: "/"; margin-right: 8px; color: var(--c-line-x); }
+.lpc-root .lp-hero .ui-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; padding-top: 16px; }
+.lpc-root .lp-hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.25rem); line-height: 1.12; font-weight: 300; margin: 0 0 16px; max-width: 15ch; }
+.lpc-root .lp-hero h1 em { font-style: normal; font-weight: 600; color: var(--c-ink); box-shadow: inset 0 -.14em 0 var(--c-highlight); }
+.lpc-root .lp-lead { font-size: 1rem; line-height: 1.6; color: var(--c-ink-2); max-width: 34em; margin: 0 0 24px; }
+.lpc-root .lp-cta { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 1px; }
+.lpc-root .lp-cta .ui-btn { min-width: 220px; }
+.lpc-root .lp-cta .ui-btn .ic-grid { left: auto; }
+.lpc-root .lp-proof { margin: 24px 0 0; display: flex; gap: 0; flex-wrap: wrap; border-top: 1px solid var(--c-line); padding-top: 16px; font-size: .8125rem; color: var(--c-ink); }
+.lpc-root .lp-proof span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 16px 4px 0; margin-right: 16px; border-right: 1px solid var(--c-line); }
+.lpc-root .lp-proof span:last-child { border-right: 0; }
+.lpc-root .lp-proof .ic { color: var(--c-good); width: 16px; height: 16px; }
+
+/* workspace window (all of it is a drawing of the app: aria-hidden) */
+.lpc-root .lp-art { position: relative; background: var(--c-bg); border: 1px solid var(--c-line-strong); border-radius: 4px; overflow: hidden; box-shadow: 0 2px 6px rgba(0, 0, 0, .12); font-size: .8125rem; }
+.lpc-root .lpc-bar { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; background: var(--c-panel); color: #F4F4F4; font-size: .8125rem; }
+.lpc-root .lpc-bar b { font-weight: 600; }
+.lpc-root .lpc-bar .lpc-bar-sep { color: #8D8D8D; }
+.lpc-root .lpc-bar .lpc-bar-r { margin-left: auto; display: flex; gap: 12px; color: #C6C6C6; }
+.lpc-root .lpc-bar .ic { width: 16px; height: 16px; }
+.lpc-root .lpc-ws { display: grid; grid-template-columns: 148px minmax(0, 1fr); min-height: 0; }
+.lpc-root .lpc-side { background: var(--c-surface); border-right: 1px solid var(--c-line); padding: 8px 0; display: grid; align-content: start; }
+/* design-ok: side-tab */
+.lpc-root .lpc-side span { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: var(--c-muted); border-left: 3px solid transparent; }
+.lpc-root .lpc-side span.lpc-on { background: var(--c-surface-2); color: var(--c-ink); font-weight: 600; border-left-color: var(--c-brand); }
+.lpc-root .lpc-side .ic { width: 16px; height: 16px; }
+.lpc-root .lpc-main { padding: 12px; display: grid; gap: 12px; min-width: 0; }
+.lpc-root .lpc-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) repeat(2, minmax(0, .7fr)); gap: 1px; background: var(--c-line); border: 1px solid var(--c-line); }
+.lpc-root .lpc-kpi, .lpc-root .lp-art .tag { position: static; background: var(--c-surface); border: 0; border-radius: 0; box-shadow: none; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-size: .8125rem; min-width: 0; inset: auto; }
+.lpc-root .lp-art .tag b, .lpc-root .lpc-kpi b { display: block; font-size: .8125rem; font-weight: 600; }
+.lpc-root .lp-art .tag .muted, .lpc-root .lpc-kpi .muted { display: block; color: var(--c-muted); font-size: .75rem; font-family: var(--lpc-mono); }
+.lpc-root .lpc-kpi { display: grid; gap: 2px; align-content: center; }
+.lpc-root .lpc-kpi strong { font: 300 1.5rem/1 var(--font-body); font-variant-numeric: tabular-nums; }
+.lpc-root .lp-art .tag .bb-tile { width: 32px; height: 32px; border-radius: 4px; background: var(--c-brand-soft); color: var(--c-brand); }
+.lpc-root .lp-art .tag .bb-tile .ic { width: 18px; height: 18px; }
+.lpc-root .lp-art .bb-ring.sm { background: conic-gradient(var(--c-brand) calc(var(--p) * 1%), var(--c-line) 0); }
+.lpc-root .lp-art .bb-ring span { font-family: var(--lpc-mono); font-weight: 500; }
+.lpc-root .lpc-panel { background: var(--c-surface); border: 1px solid var(--c-line); min-width: 0; }
+.lpc-root .lpc-panel-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--c-line); font-weight: 600; }
+.lpc-root .lpc-panel-h span { font: 400 .75rem/1 var(--lpc-mono); color: var(--c-muted); }
+.lpc-root .lpc-table { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+.lpc-root .lpc-table th { text-align: left; font-weight: 600; background: var(--c-line); padding: 7px 12px; white-space: nowrap; }
+.lpc-root .lpc-table td { padding: 7px 12px; border-top: 1px solid var(--c-line); vertical-align: middle; }
+.lpc-root .lpc-table td.lpc-num { font-family: var(--lpc-mono); white-space: nowrap; }
+.lpc-root .lpc-table tr.lpc-sel td { background: var(--c-brand-soft); }
+.lpc-root .lpc-table tr.lpc-sel td:first-child { box-shadow: inset 3px 0 0 var(--c-brand); }
+.lpc-root .lpc-st { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font-size: .75rem; white-space: nowrap; }
+.lpc-root .lpc-st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.lpc-root .lpc-st.lpc-done { background: var(--c-good-soft); color: var(--c-good); }
+.lpc-root .lpc-st.lpc-prog { background: var(--c-brand-soft-2); color: var(--c-brand-strong); }
+.lpc-root .lpc-st.lpc-todo { background: var(--c-line); color: var(--c-ink-2); }
+.lpc-root .lpc-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; }
+.lpc-root .lpc-phases { list-style: none; margin: 0; padding: 4px 0; counter-reset: ph; }
+.lpc-root .lpc-phases li { counter-increment: ph; display: flex; align-items: center; gap: 8px; padding: 5px 12px; color: var(--c-muted); }
+.lpc-root .lpc-phases li::before { content: counter(ph); width: 18px; height: 18px; display: grid; place-items: center; font: 500 .75rem/1 var(--lpc-mono); border: 1px solid var(--c-line-x); border-radius: 50%; flex: none; }
+.lpc-root .lpc-phases li.lpc-done { color: var(--c-ink); }
+.lpc-root .lpc-phases li.lpc-done::before { content: "\2713"; background: var(--c-good); border-color: var(--c-good); color: var(--c-on-status); }
+.lpc-root .lpc-phases li.lpc-cur { color: var(--c-ink); font-weight: 600; background: var(--c-brand-soft); }
+.lpc-root .lpc-phases li.lpc-cur::before { border-color: var(--c-brand); color: var(--c-brand); border-width: 2px; }
+.lpc-root .lpc-street { padding: 8px 12px 10px; }
+.lpc-root .lpc-street .bb-street-box { border: 1px solid var(--c-line); background: var(--c-bg); }
+.lpc-root .bb-street .sky { fill: var(--c-brand-soft); } .lpc-root .bb-street .wall { fill: var(--c-surface); stroke: var(--c-line-strong); } .lpc-root .bb-street .wall2 { fill: var(--c-bg); stroke: var(--c-line-strong); }
+.lpc-root .bb-street .glass { fill: var(--c-brand-soft-2); stroke: var(--c-ink); } .lpc-root .bb-street .door { fill: var(--c-muted); } .lpc-root .bb-street .door2 { fill: var(--c-brand); }
+.lpc-root .bb-street .aw-a { fill: var(--c-brand); } .lpc-root .bb-street .aw-b { fill: var(--c-surface); } .lpc-root .bb-street .aw-c { fill: var(--c-ink-2); }
+.lpc-root .bb-street .tree { fill: var(--c-line-x); } .lpc-root .bb-street .ground { fill: var(--c-line); } .lpc-root .bb-street .signtx { fill: #FFFFFF; font-family: var(--font-body); }
+
+/* ---- categories: a dense data strip */
+.lpc-root .lp-strip { padding: 0 0 40px; }
+.lpc-root .lp-cats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--c-line); border: 1px solid var(--c-line); }
+.lpc-root .lp-cat-host { display: contents; }
+.lpc-root .anvil-role-lp-cats { gap: 0; border: 1px solid var(--c-line); }
+.lpc-root .anvil-role-lp-cats > div { gap: 1px; background: var(--c-line); }
+.lpc-root .anvil-role-lp-cats > div > * { background: var(--c-surface); min-width: 0; }
+.lpc-root a.lp-cat { background: var(--c-surface); border: 0; border-radius: 0; box-shadow: none; padding: 16px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 2px 12px; align-items: center; color: var(--c-ink); text-decoration: none; transition: background 120ms ease-out; min-height: 76px; }
+.lpc-root a.lp-cat:hover { background: var(--c-surface-2); transform: none; }
+.lpc-root a.lp-cat .bb-tile { grid-row: span 2; width: 32px; height: 32px; border-radius: 4px; background: var(--c-bg) !important; color: var(--c-brand) !important; }
+.lpc-root a.lp-cat .bb-tile .ic { width: 18px; height: 18px; }
+.lpc-root a.lp-cat b { font-size: .875rem; font-weight: 600; line-height: 1.3; }
+.lpc-root a.lp-cat span:not(.bb-tile) { font: 400 .75rem/1.2 var(--lpc-mono); color: var(--c-muted); }
+.lpc-root .lpc-striphead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 8px; }
+.lpc-root .lpc-striphead h2 { font-size: 1rem; font-weight: 600; margin: 0; }
+
+/* ---- video */
+.lpc-root .ytf .ytf-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0; max-width: none; background: var(--c-surface); border: 1px solid var(--c-line); }
+.lpc-root .ytf .ytf-copy { padding: 24px; border-right: 1px solid var(--c-line); align-self: stretch; display: grid; align-content: start; }
+.lpc-root .ytf .ytf-copy h2 { font-size: 1.375rem; margin: 0 0 8px; }
+.lpc-root .ytf .ytf-copy p { color: var(--c-muted); margin: 0 0 16px; font-size: .9375rem; }
+.lpc-root .ytf .ytf-link { color: var(--c-brand); font-weight: 500; display: inline-flex; gap: 8px; align-items: center; font-size: .875rem; }
+.lpc-root .ytf-in > div:last-child { padding: 16px; background: var(--c-bg); }
+.lpc-root .ytf .ytf-frame { border-radius: 0; border: 1px solid var(--c-line-strong); box-shadow: none; }
+.lpc-root .ytf .ytf-note { font: 400 .75rem/1.3 var(--lpc-mono); color: var(--c-muted); margin: 8px 0 0; }
+
+/* ---- steps: a progress indicator */
+.lpc-root .lp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: s; margin-top: 16px; }
+.lpc-root .lp-step.ui-card { background: transparent; border: 0; border-top: 2px solid var(--c-line-strong); border-radius: 0; box-shadow: none; padding: 16px 24px 0 0; position: relative; }
+.lpc-root .lp-step.ui-card:first-child { border-top-color: var(--c-brand); }
+.lpc-root .lp-step::before { counter-increment: s; content: "Step " counter(s); position: static; display: block; width: auto; height: auto; border-radius: 0; background: none; color: var(--c-brand); font: 500 .75rem/1 var(--lpc-mono); margin: 0 0 8px; box-shadow: none; border: 0; }
+.lpc-root .lp-step h3 { font-size: 1.125rem; font-weight: 400; }
+.lpc-root .lp-step p { font-size: .875rem; margin: 0; }
+
+/* ---- Montréal: master-detail */
+.lpc-root .lp-mtl { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; align-items: stretch; background: var(--c-surface); border: 1px solid var(--c-line); }
+.lpc-root .lp-mtl > div { padding: 32px 24px; background: var(--c-panel); color: #F4F4F4; display: grid; align-content: start; gap: 8px; }
+.lpc-root .lp-mtl > div h2 { color: #FFFFFF; font-size: 1.75rem; font-weight: 300; }
+.lpc-root .lp-mtl > div .muted, .lpc-root .lp-mtl-lead { color: #C6C6C6 !important; font-size: .9375rem; margin: 0 0 16px; }
+.lpc-root .lp-mtl > div .ui-btn { justify-self: start; background: #FFFFFF; color: #161616; border-color: #FFFFFF; min-width: 220px; }
+.lpc-root .lp-mtl > div .ui-btn:hover { background: #E0E0E0; }
+.lpc-root .lp-mtl ul { gap: 0; list-style: none; margin: 0; padding: 0; }
+.lpc-root .lp-mtl li { background: transparent; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; padding: 20px 24px; display: grid; grid-template-columns: 40px 1fr; gap: 16px; }
+.lpc-root .lp-mtl li:last-child { border-bottom: 0; }
+.lpc-root .lp-mtl li .ic { width: 22px; height: 22px; color: var(--c-brand); margin: 9px; box-shadow: 0 0 0 9px var(--c-brand-soft); }
+.lpc-root .lp-mtl li b { font-weight: 600; font-size: .9375rem; display: block; margin-bottom: 2px; }
+.lpc-root .lp-mtl li span { color: var(--c-muted); font-size: .875rem; }
+
+/* ---- features: tile grid with 1 px seams */
+.lpc-root .lp-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--c-line); border: 1px solid var(--c-line); margin: 16px 0 0; max-width: none; }
+.lpc-root .lp-feature { background: var(--c-surface); padding: 20px 16px 24px; display: grid; border-top: 0; grid-template-columns: 1fr; gap: 12px; border: 0; border-radius: 0; box-shadow: none; transition: background 120ms ease-out; min-height: 168px; align-content: start; }
+.lpc-root .lp-feature:hover { background: var(--c-bg); }
+.lpc-root .lp-feature .ic { width: 24px; height: 24px; color: var(--c-brand); margin: 0; }
+.lpc-root .lp-feature h3 { font-size: 1rem; }
+.lpc-root .lp-feature p { font-size: .875rem; color: var(--c-muted); margin: 0; }
+
+/* ---- FAQ: accordion rows */
+.lpc-root .lp-faq { max-width: none; margin: 16px 0 0; display: block; border-top: 1px solid var(--c-line); }
+.lpc-root .lp-faq details { background: transparent; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; padding: 0; box-shadow: none; }
+.lpc-root .lp-faq summary { font-weight: 400; font-size: 1rem; padding: 14px 16px; display: flex; justify-content: space-between; gap: 16px; transition: background 120ms ease-out; }
+.lpc-root .lp-faq summary:hover { background: var(--c-surface-2); }
+.lpc-root .lp-faq summary::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid var(--c-ink); border-bottom: 1.5px solid var(--c-ink); rotate: 45deg; margin: 4px 4px 0 0; flex: none; color: inherit; transition: rotate 120ms ease-out; }
+.lpc-root .lp-faq details[open] summary::after { content: ""; rotate: 225deg; margin-top: 8px; }
+.lpc-root .lp-faq details p { color: var(--c-ink-2); font-size: .9375rem; margin: 0; padding: 0 16px 16px; max-width: 60em; }
+.lpc-root .lpc-faqgrid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
+.lpc-root .lpc-faqgrid .lp-faq { margin-top: 0; }
+
+/* ---- closing band */
+.lpc-root .lp-band { background: #0F62FE; color: #FFFFFF; border-radius: 0; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; position: relative; overflow: hidden; box-shadow: none; }
+.lpc-root .lp-band .bb-awning { position: absolute; top: 0; left: 0; right: 0; height: 4px !important; background: #161616 !important; -webkit-mask: none; mask: none; }
+.lpc-root .lp-band .bb-awning::before, .lpc-root .lp-band .bb-awning::after { display: none; }
+.lpc-root .lp-band h2 { color: #FFFFFF; font-size: 1.75rem; font-weight: 300; margin: 0 0 4px; }
+.lpc-root .lp-band p { color: #FFFFFF; opacity: 1; margin: 0; font-size: .9375rem; }
+.lpc-root .lp-band .ui-btn { background: #161616; color: #FFFFFF; border-color: #161616; min-width: 240px; }
+.lpc-root .lp-band .ui-btn:hover { background: #393939; }
+
+@media (max-width: 1100px) {
+  .lpc-root .lp-hero .ui-wrap { grid-template-columns: 1fr; }
+  .lpc-root .lp-hero h1 { max-width: 20ch; }
+  .lpc-root .lp-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .lpc-root .lp-cta { grid-template-columns: 1fr; }
+  .lpc-root .lp-cta .ui-btn { min-width: 0; width: 100%; }
+  .lpc-root .lpc-ws { grid-template-columns: 1fr; }
+  .lpc-root .lpc-side { display: none; }
+  .lpc-root .lpc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lpc-root .lpc-split { grid-template-columns: 1fr; }
+  .lpc-root .lpc-table .lpc-who { display: none; }
+  .lpc-root .lpc-bar .lpc-bar-r { display: none; }
+  .lpc-root .ytf .ytf-in, .lpc-root .lp-mtl, .lpc-root .lpc-faqgrid { grid-template-columns: 1fr; }
+  .lpc-root .ytf .ytf-copy { border-right: 0; border-bottom: 1px solid var(--c-line); }
+  .lpc-root .lp-steps { grid-template-columns: 1fr; gap: 16px; }
+  .lpc-root .lp-features { grid-template-columns: 1fr; }
+  .lpc-root .lp-feature { min-height: 0; grid-template-columns: 24px 1fr; }
+  .lpc-root .lp-feature > div { min-width: 0; }
+  .lpc-root .lp-band { grid-template-columns: 1fr; padding: 28px 20px; }
+  .lpc-root .lp-band .ui-btn, .lpc-root .lp-mtl > div .ui-btn { min-width: 0; width: 100%; }
+  .lpc-root .lp-proof span { border-right: 0; }
+}
+@media (max-width: 520px) {
+  .lpc-root .lp-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lpc-root .lpc-kpi.lpc-xs { display: none; }
+  .lpc-root .lpc-kpis { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .lpc-root * { transition: none !important; } }
+</style>
       <section class="lp-hero">
+        <div class="lpc-crumbs" aria-hidden="true"><span>Business Buddy</span><span>Montréal</span><span>Small business launch</span></div>
         <div class="ui-wrap">
           <div>
+            <!-- design-ok: kicker-eyebrow -->
+            <p class="lpc-eyebrow"><b>30 guides</b><span>·</span><span>6 phases</span><span>·</span><span>7 tools</span></p>
             <h1>Open your <em>own little shop</em> in Montréal, step by step.</h1>
             <p class="lp-lead">Barber shop, bakery, cleaning service, food truck, home daycare… Business Buddy explains exactly what it takes here for a one- or two-person business: the permits, the borough, the taxes, the real costs, and the tricks people only learn the hard way.</p>
             <div class="lp-cta">
@@ -18,15 +229,62 @@
             </div>
           </div>
           <div class="lp-art" aria-hidden="true">
-            <anvil-component type="Business_Buddy.Components.Street" name="street"></anvil-component>
-            <div class="tag t1"><span class="bb-tile food"><i class="ic ic-croissant"></i></span><div><b>Bakery</b><span class="muted" anvil:dom-node="bakery_cost"></span></div></div>
-            <div class="tag t2"><span class="bb-ring sm"><span>62%</span></span><div><b>Barber shop plan</b><span class="muted">Opening in 75 days</span></div></div>
+            <div class="lpc-bar"><b>Business Buddy</b><span class="lpc-bar-sep">/</span><span>My plans</span><span class="lpc-bar-sep">/</span><span>Bakery</span><span class="lpc-bar-r"><i class="ic ic-search"></i><i class="ic ic-bell"></i><i class="ic ic-user"></i></span></div>
+            <div class="lpc-ws">
+              <div class="lpc-side">
+                <span class="lpc-on"><i class="ic ic-list"></i>Launch plan</span>
+                <span><i class="ic ic-grid"></i>Guides</span>
+                <span><i class="ic ic-map"></i>Basics</span>
+                <span><i class="ic ic-stamp"></i>Permit finder</span>
+                <span><i class="ic ic-chart"></i>Break-even</span>
+                <span><i class="ic ic-receipt"></i>$30k tracker</span>
+                <span><i class="ic ic-book"></i>Glossary</span>
+              </div>
+              <div class="lpc-main">
+                <div class="lpc-kpis">
+                  <div class="tag t1"><span class="bb-tile food"><i class="ic ic-croissant"></i></span><div><b>Bakery</b><span class="muted" anvil:dom-node="bakery_cost"></span></div></div>
+                  <div class="tag t2"><span class="bb-ring sm"><span>62%</span></span><div><b>Barber shop plan</b><span class="muted">Opening in 75 days</span></div></div>
+                  <div class="lpc-kpi"><strong>7</strong><span class="muted">permits</span></div>
+                  <div class="lpc-kpi lpc-xs"><strong>16-32</strong><span class="muted">weeks</span></div>
+                </div>
+                <div class="lpc-panel">
+                  <div class="lpc-panel-h">Permits and registrations<span>BAKERY · 4 OF 7</span></div>
+                  <table class="lpc-table">
+                    <thead><tr><th>Permit</th><th class="lpc-who">Issued by</th><th>Cost</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td>Enterprise registration (NEQ)</td><td class="lpc-who">Registraire des entreprises</td><td class="lpc-num">$41</td><td><span class="lpc-st lpc-done">Done</span></td></tr>
+                      <tr class="lpc-sel"><td>Certificate of occupancy</td><td class="lpc-who">Your borough</td><td class="lpc-num">varies</td><td><span class="lpc-st lpc-prog">In progress</span></td></tr>
+                      <tr><td>MAPAQ retail permit</td><td class="lpc-who">MAPAQ</td><td class="lpc-num">$367/yr</td><td><span class="lpc-st lpc-todo">To do</span></td></tr>
+                      <tr><td>GST and QST registration</td><td class="lpc-who">Revenu Québec</td><td class="lpc-num">Free</td><td><span class="lpc-st lpc-todo">To do</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="lpc-split">
+                  <div class="lpc-panel">
+                    <div class="lpc-panel-h">Phases<span>2 / 6 DONE</span></div>
+                    <ol class="lpc-phases">
+                      <li class="lpc-done">Test the idea</li>
+                      <li class="lpc-done">Make it official</li>
+                      <li class="lpc-cur">Find your place</li>
+                      <li>Licences &amp; rules</li>
+                      <li>Set up shop</li>
+                      <li>Open the doors</li>
+                    </ol>
+                  </div>
+                  <div class="lpc-panel">
+                    <div class="lpc-panel-h">Your street<span>PREVIEW</span></div>
+                    <div class="lpc-street"><anvil-component type="Business_Buddy.Components.Street" name="street"></anvil-component></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="lp-strip">
         <div class="ui-wrap lp-strip-in">
+          <div class="lpc-striphead"><h2>Guides by category</h2><span class="lpc-count">30 GUIDES · 6 CATEGORIES</span></div>
           <anvil-component type="RepeatingPanel" name="cats_panel" prop:item_template="Business_Buddy.Items.CatTile" prop:role='["lp-cats"]'></anvil-component>
         </div>
       </section>
@@ -35,6 +293,8 @@
         <div class="ui-wrap">
           <div class="ytf-in">
             <div class="ytf-copy">
+              <!-- design-ok: kicker-eyebrow -->
+              <p class="lpc-eyebrow"><b>VIDEO</b><span>·</span><span>1:15</span></p>
               <h2>Watch: Business Buddy in about a minute</h2>
               <p>A short video tour of what Business Buddy does and how it works.</p>
               <a class="ytf-link" href="https://www.youtube.com/watch?v=Yw346NsYCr0" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="20" height="14" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0033"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#fff"/></svg>Watch on YouTube &#8599;</a>
@@ -55,7 +315,7 @@
 
       <section class="lp-section" id="how">
         <div class="ui-wrap">
-          <div class="lp-head"><h2>How it works</h2><p>From "I have an idea" to "we're open", without the guesswork.</p></div>
+          <div class="lp-head lpc-sechead"><h2>Three steps from idea to opening day</h2><p>From "I have an idea" to "we're open", without the guesswork.</p></div>
           <div class="lp-steps">
             <div class="ui-card lp-step"><h3>Pick your business</h3><p class="muted">Read its guide: permits, costs, money maths, pitfalls and pro tips, all specific to Montréal.</p></div>
             <div class="ui-card lp-step"><h3>Get your launch plan</h3><p class="muted">One tap turns the guide into your checklist, with a startup budget and a countdown to opening day.</p></div>
@@ -68,7 +328,9 @@
         <div class="ui-wrap">
           <div class="lp-mtl">
             <div>
-              <h2>Why a Montréal guide? Generic "start a business" advice skips the parts that trip people up here.</h2>
+              <!-- design-ok: kicker-eyebrow -->
+              <p class="lpc-eyebrow" style="color:#C6C6C6"><b style="color:#78A9FF">MONTRÉAL</b><span>·</span><span>19 BOROUGHS</span></p>
+              <h2>The Montréal parts generic "start a business" advice skips.</h2>
               <p class="muted lp-mtl-lead">Three levels of government, 19 boroughs, two sales taxes, French-first rules. We researched them so you don't lose weeks finding out who issues what.</p>
               <a class="ui-btn" href="#basics"><i class="ic ic-map"></i>Read the Basics</a>
             </div>
@@ -84,7 +346,7 @@
 
       <section class="lp-section">
         <div class="ui-wrap">
-          <div class="lp-head"><h2>Everything in one place</h2></div>
+          <div class="lp-head lpc-sechead"><h2>Guides, tools and your plan, side by side</h2><span class="lpc-count">6 MODULES</span></div>
           <div class="lp-features">
             <div class="lp-feature"><i class="ic ic-grid"></i><div><h3>Guides</h3><p>Step-by-step guides for 30 kinds of small businesses, from bakeries to electricians.</p></div></div>
             <div class="lp-feature"><i class="ic ic-map"></i><div><h3>The Basics</h3><p>Registering, GST/QST, the certificate of occupancy, leases, hiring, French rules: explained simply, then in depth.</p></div></div>
@@ -97,8 +359,8 @@
       </section>
 
       <section class="lp-section">
-        <div class="ui-wrap">
-          <div class="lp-head"><h2>Questions</h2></div>
+        <div class="ui-wrap lpc-faqgrid">
+          <div class="lp-head lpc-faqhead"><h2>Straight answers about Business Buddy</h2><p class="muted">Five questions people ask before they start.</p></div>
           <div class="lp-faq">
             <details><summary>Is it free?</summary><p>Yes. Reading everything is free and needs no account. A free account lets you save guides and build launch plans.</p></details>
             <details><summary>Is this legal advice?</summary><p anvil:dom-node="legal_answer"></p></details>
