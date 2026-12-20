@@ -4,7 +4,9 @@ from ._anvil_designer import LandingTemplate
 from ... import bb, state
 
 # The app's video on the Addanapp YouTube channel (APP_MAKER/youtube/manifest.json), shown in the Watch section.
-YT_VIDEO = "Yw346NsYCr0"
+YT_VIDEO = "tcypmvWqHlU"
+# The step-by-step how-to video (APP_MAKER/youtube/watch_both.py), the second frame in the Watch section.
+YT_HOWTO = "fppVEDBd-kg"
 
 
 class Landing(LandingTemplate):
@@ -30,10 +32,19 @@ class Landing(LandingTemplate):
             "Fees change every year and rules differ by borough, so confirm before you pay or sign, and see a lawyer or "
             "accountant for your specific situation." % bb.DATA["updated"])
         self.dom_nodes["yt_cover"].addEventListener("click", self._play)
+        self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
 
     def _play(self, event):
         # Swap the cover for YouTube's privacy-enhanced player only when it's pressed (nothing loads before).
         self.dom_nodes["yt_frame"].innerHTML = (
             '<iframe src="https://www.youtube-nocookie.com/embed/' + YT_VIDEO + '?autoplay=1&rel=0&playsinline=1" '
             'title="Business Buddy video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" '
+            'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>')
+
+
+    def _play_howto(self, event):
+        # Swap the cover for YouTube's privacy-enhanced player only when it's pressed (nothing loads before).
+        self.dom_nodes["yt_frame_howto"].innerHTML = (
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + YT_HOWTO + '?autoplay=1&rel=0&playsinline=1" '
+            'title="Business Buddy how-to video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" '
             'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>')
