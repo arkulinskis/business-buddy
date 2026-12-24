@@ -14,7 +14,7 @@ from anvil.js import window
 from . import state
 
 PAGES = {
-    "landing": (None, "Welcome"),
+    "landing": (None, "How to start a small business in Montréal"),
     "auth": ("guest", "Sign in"),
     "library": (None, "Business guides"),
     "guide": (None, "Guide"),
