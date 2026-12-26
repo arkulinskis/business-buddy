@@ -26,17 +26,28 @@ Members turn a guide into a private launch plan (checklist, notes, budget, openi
   permits, MAPAQ food permits, construction licences (RBQ/CMEQ/CMMTQ), insurance, hiring, partners, consumer
   protection, Law 25, marketing. Each has the basics and an "Advanced: going deeper" part.
 - **Tools** (`#tools/<tool>`): permit finder (questions → the permits and registrations that apply, with why), break-even,
-  GST/QST calculator, $30,000 small-supplier tracker, hourly rate, "which structure?" quiz, and **Before you sign the
-  lease** (`#tools/lease`): 9 chip questions about the space (borough confirmation, previous use, renovations, food,
-  alcohol, sign, terrace, PIIA street, a similar business nearby) give a red/amber/green verdict with what to ask the
-  borough, what to put in the lease and the permits in order (the certificate of occupancy first), each with its
-  official page; a Print button makes a sheet for the permit counter. Answers stay in the browser.
+  GST/QST calculator, $30,000 small-supplier tracker, hourly rate, "which structure?" quiz. Each page below has its own address:
+- **My permit path** (`#path`): business type, borough and a few answers give the permits in the order you can ask for them,
+  with the borough's own fee, the waiting time (or "the official page gives no waiting time"), who, what to have ready, the
+  official link and its check date. Rules in `client_code/path_rules.py`, facts and sources in `client_code/official.py`.
+- **Can I open here?** (`#here`, was `#tools/lease`): up to three spaces, 9 questions, a verdict, what to say in French, print.
+- **Letters in French** (`#letters`): ten letters with fill-in fields; nothing typed is sent anywhere.
+- **Deadline reminders** (`#dates`): dates from the business's own facts, what each depends on, a calendar file. No emails.
+- **First-year cash plan** (`#cash`): twelve months, three cases, every formula shown; the example is labelled invented.
+- **Opening poster** (`#poster`), **Sources and check dates** (`#sources`), **People who can help** (`#desk`), **Shop opening stories** (`#stories`).
 - **Glossary** (`#glossary`): 42 French ⇄ English terms from the forms and counters, filterable.
 - **Crawlable guide pages** (`/guides`, `/guides/<slug>`): every guide as plain server-rendered HTML for search engines
   and link previews (permits, costs, the money, tips, pitfalls, roadmap, sources, the check date; canonical, Open Graph
   and JSON-LD tags; works without JavaScript at 390 px), with buttons into the app and a **Share** button
   (`navigator.share` or copy). The in-app guide has a Share button too, which shares the `/guides/<slug>` address.
 - A landing page, sign-up, feedback form, Privacy & Terms (with a "general information, not advice" clause).
+
+**Languages:** English, French and Spanish (`client_code/lang.py` lists the pages that are fully translated; the others stay in
+English and say so at the top). The texts are in `theme/assets/bb-fr.js` and `bb-es.js`; `python tools/i18n.py --list fr` shows
+missing lines and `tools/check.py` fails on them. Not yet read by a native speaker.
+
+**One-time price:** `server_code/lifetime_config.py` ($19, off until the App Secret `stripe_secret_key` is set). Permits, fees,
+deadlines, sources and the lease check are never paid; accounts made before the sale starts keep everything.
 
 **For members:**
 - **Dashboard** (`#home`): plans with a progress ring, opening countdown, budget and the next 3 steps; saved pages; the
@@ -53,6 +64,8 @@ Members turn a guide into a private launch plan (checklist, notes, budget, openi
 
 **For admins** (`#admin`; your admin email (App Secret `admin_emails`) becomes an admin on first sign-in):
 - **Overview:** people, admins, new feedback, launch plans, helpful votes.
+- **Partners** (hidden from visitors until one is ticked to show), **Stories** (publish only what a real owner sent), and the
+  oldest source checks; an admin confirms a source on `#sources` and only that moves its date.
 - **Content:** every guide and topic with views, % helpful and plans built on it (what to update first).
 - **Feedback inbox** (incl. outdated-info reports), **Users**, **Demo data** (4 fictional founders with plans, votes and
   page views so the statistics aren't empty; remove or reload).

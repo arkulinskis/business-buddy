@@ -165,7 +165,7 @@ html[lang=en] .ndbb-langs [data-set=en], html[lang=fr] .ndbb-langs [data-set=fr]
 @media (min-width: 861px) { .ui-footer-in { grid-template-columns: minmax(230px, 1fr) minmax(0, 3fr); } }
 .ndbb-narrow > .ui-field { margin-top: 18px; } .ndbb-admin h2, .ndbb-narrow > h2 { margin: 28px 0 10px; }
 .ui .bb-search input[type=search] { padding-left: 46px; }
-.ndbb-toolnav ~ .ndbb-adh { margin-top: 40px; }
+.ndbb-toolnav ~ .ndbb-adh { margin-top: 40px; } .ui-tabbar a span { text-align: center; }
 @media (max-width: 600px) {
   .ui-header-in { gap: 10px; } .ui-header .ui-header-right .ui-btn { padding: 7px 10px; white-space: nowrap; } .ui-header .ui-row > .ui-btn.ghost { display: none; } .ui-header .ui-brand span { white-space: nowrap; }  /* Sign in is in the tab bar */
   .ndbb-chart text { font-size: 21px; }

@@ -249,7 +249,7 @@ class Cash(CashTemplate):
 
     @handle("add_version", "click")
     def add_version_click(self, **event_args):
-        if not lifetime.gate("Several versions of the cash plan", was_free=True):
+        if not lifetime.gate("A second version of the cash plan", was_free=True):
             return
         name = t("Version %d") % (len(self.versions) + 1)
         self.versions.append({"name": name, "n": dict(self.n)})

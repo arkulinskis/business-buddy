@@ -646,7 +646,7 @@ window.BBL.dict = {
 "Set by the trainer. The official page gives no price.": "Fixé par le formateur. La page officielle ne donne aucun prix.",
 "Settle the red points with the borough first: signing now could leave you paying rent on a space where you can't open.": "Réglez d'abord les points rouges avec l'arrondissement : en signant maintenant, vous pourriez payer un loyer pour un local où vous ne pouvez pas ouvrir.",
 "Several versions of the cash plan": "Plusieurs versions du plan de trésorerie",
-"Several versions of the cash plan is part of lifetime access.": "Les versions multiples du plan de trésorerie font partie de l'accès à vie.",
+"A second version of the cash plan is part of lifetime access.": "Une deuxième version du plan de trésorerie fait partie de l'accès à vie.",
 "Share of a normal month": "Part d'un mois normal",
 "Shop opening stories": "Histoires d'ouverture",
 "Shop or studio": "Commerce ou studio",
