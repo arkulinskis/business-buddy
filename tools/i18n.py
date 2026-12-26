@@ -23,9 +23,12 @@ PAGES = {"landing": "Landing", "auth": "Auth", "path": "Path", "here": "Here", "
          "desk": "Desk", "cash": "Cash", "poster": "Poster", "stories": "Stories"}
 ITEMS = {"landing": ["FeeRow", "CatTile", "Chip"], "path": ["PathStep", "ReadyLink", "FeeRow", "Question"], "here": ["LeaseItem", "SayRow", "FactRow"], "letters": ["LetterPick", "FieldRow"],
          "dates": ["DateRow"], "home": ["PlanCard", "SideLink", "DateRow", "ReadyLink"], "sources": ["SourceRow"], "desk": ["HelpRow", "PartnerCard"], "cash": ["NumField"], "stories": ["StoryCard"]}
-CONSTS = {"PLACES", "NAMES", "SALES", "PREP", "EXTRAS", "FIELDS", "SCENARIOS", "KINDS", "PAPERS", "HELP", "WORDS"}
+CONSTS = {"PLACES", "NAMES", "SALES", "PREP", "EXTRAS", "FIELDS", "SCENARIOS", "KINDS", "PAPERS", "HELP", "WORDS", "HEADINGS"}
+# whole sentences of the lifetime offer (Dialogs/LifetimeOffer, lifetime.py: kit files without lang.t; bb-i18n.js swaps the finished text)
+OFFER = ["Business Buddy: lifetime access", "$19 once", "This letter is part of lifetime access.", "What you unlock", "Free for everyone", "Not now", "Get lifetime access",
+         "Sign in to buy", "Thank you! Lifetime access is on.", "No payment was taken."]
 SERVER = ["Community.py", "Accounts.py"]
-SKIP = re.compile(r"^(EN|FR|ES|Business Buddy|PlanPlate|YouTube|\d+:\d+|[^A-Za-z]*|planplate\.com|arkvital\.com|addanapp\.com|https?://.*|BB-X+|1234 rue Wellington|Promo|Fermé|you@example\.com|Futurpreneur|Evol|PME MTL|SR|(?!or$|slow$)[a-z_]+)$")
+SKIP = re.compile(r"^(EN|FR|ES|Business Buddy|PlanPlate|YouTube|\d+:\d+|[^A-Za-z]*|planplate\.com|arkvital\.com|addanapp\.com|https?://.*|BB-X+|1234 rue Wellington|Promo|Fermé|you@example\.com|Futurpreneur|Evol|PME MTL|SR|Ouvert|Bonjour(, %s)?!|This letter|(?!or$|slow$)[a-z_]+)$")
 
 
 class Texts(html.parser.HTMLParser):
@@ -82,6 +85,10 @@ def python_keys(path):
                     out |= {c.value for c in ast.walk(a) if isinstance(c, ast.Constant) and isinstance(c.value, str)}
         if isinstance(n, ast.comprehension) and isinstance(n.iter, (ast.Tuple, ast.List)):
             out |= {c.value for c in ast.walk(n.iter) if isinstance(c, ast.Constant) and isinstance(c.value, str) and c.value[:1].isupper()}
+    # sentences kept in tuples or shown without lang.t (error lines): any capitalised literal on a translated page counts
+    docs = {id(n.body[0].value) for n in ast.walk(tree) if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef)) and n.body and isinstance(n.body[0], ast.Expr)}
+    if "Pages" in path.parts:
+        out |= {c.value for c in ast.walk(tree) if isinstance(c, ast.Constant) and isinstance(c.value, str) and id(c) not in docs and re.match(r"[A-Z][a-z]+[^,]*$", c.value)}
     for n in tree.body:
         if isinstance(n, ast.Assign) and any(isinstance(x, ast.Name) and x.id in CONSTS for x in n.targets):
             out |= {c.value for c in ast.walk(n.value) if isinstance(c, ast.Constant) and isinstance(c.value, str) and re.search(r"[A-Z].|\d to", c.value)}
@@ -150,6 +157,9 @@ def rule_keys():
                 rec.get(v)
         for v in letters.FIELDS.values():
             rec.get(v[0])
+        for n in ast.walk(ast.parse((C / "deadlines.py").read_text(encoding="utf-8"))):
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "add":   # every date's title, whatever today is
+                rec.update({a.value: a.value for a in n.args[2:3] if isinstance(a, ast.Constant)})
     finally:
         lang._s.update(chosen="en", page="en", dict={})
     return set(rec), kb
@@ -188,7 +198,7 @@ def keys(code, rules):
         out |= template(C / "Pages" / PAGES[p] / "form_template.html") | python_keys(C / "Pages" / PAGES[p] / "__init__.py")
         for i in ITEMS.get(p, []):
             out |= template(C / "Items" / i / "form_template.html") | python_keys(C / "Items" / i / "__init__.py")
-    out |= template(C / "Layouts" / "Shell" / "form_template.html") | python_keys(C / "Layouts" / "Shell" / "__init__.py") | server_keys()
+    out |= set(OFFER) | template(C / "Layouts" / "Shell" / "form_template.html") | python_keys(C / "Layouts" / "Shell" / "__init__.py") | server_keys()
     router = ast.parse((C / "router.py").read_text(encoding="utf-8"))
     for n in router.body:
         if isinstance(n, ast.Assign) and n.targets[0].id == "PAGES":

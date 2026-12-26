@@ -219,7 +219,7 @@ def script(answers):
     a = answers or {}
     what = TYPE_FR.get(a.get("type") or "", "un commerce")
     where = " ".join(str(a.get("address") or "").split())[:120]
-    L = [("Bonjour! J'aimerais ouvrir %s %s." % (what, ("au " + where) if where else "dans votre arrondissement"), "Hello! I would like to open my business at this address."),
+    L = [("Bonjour! J'aimerais ouvrir %s %s." % (what, ("au " + where) if where else "dans votre arrondissement"), "Hello! I would like to open my business at this address." if where else "Hello! I would like to open my business in your borough."),
          ("Est-ce que le zonage permet cet usage \u00e0 cette adresse?", "Does the zoning allow this use at this address?"),
          ("Quel \u00e9tait l'usage du dernier permis d'occupation?", "What use was the last occupancy permit for?")]
     if a.get("nearby") in ("yes", "unknown") or (O.borough(a.get("borough")) or {}).get("quota"):

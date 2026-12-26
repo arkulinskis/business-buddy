@@ -162,6 +162,9 @@ html[lang=en] .ndbb-langs [data-set=en], html[lang=fr] .ndbb-langs [data-set=fr]
   .ndbb-hero .ndbb-duo > div:first-child { display: contents; } .ndbb-hero .ndbb-duo { gap: 14px; } .ndbb-hero h1 { order: -2; margin: 0; max-width: none; }
   .ndbb-hero .ndbb-stagebox { order: -1; } .ndbb-hero .ndbb-shop { height: 280px; } .ndbb-hero.ndbb-top { padding-top: 22px; }
 }
+@media (min-width: 861px) { .ui-footer-in { grid-template-columns: minmax(230px, 1fr) minmax(0, 3fr); } }
+.ndbb-form > .ui-field + .ui-field { margin-top: 16px; }
+.ui .bb-search input[type=search] { padding-left: 46px; }
 @media print { .ndbb-planshop { display: none; } }
 @media print {
   .ndbb-noprint, .ndbb-langbar, .ndbb-stagebox .ndbb-shop-host, .ndbb-compare details, .ndbb-same, .ndbb-here .ndbb-spaces, .ndbb-dates .ndbb-form, .ndbb-path .ndbb-qs { display: none !important; }

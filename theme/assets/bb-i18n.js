@@ -72,7 +72,7 @@
     var EN = /\b(the|your|you|and|is|are|of|to|for|with|from|not|this|that|what|how|open|add|save|the|before|after|month|day|step)\b/i;
     while ((n = w.nextNode())) {
       var v = n.nodeValue.trim(), p = n.parentElement;
-      if (v.length > 2 && EN.test(v) && !skip(p) && !p.closest('[lang]:not(html)') && !p.closest('[class*="lk-"], .ytp') && p.offsetParent) out.push(v.slice(0, 140));
+      if (v.length > 2 && EN.test(v) && !skip(p) && !(p.closest('[lang]').lang !== lang) && !p.closest('[class*="lk-"], .ytp') && p.offsetParent) out.push(v.slice(0, 140));
     }
     return out;
   };

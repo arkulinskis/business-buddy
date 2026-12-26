@@ -14,6 +14,8 @@ MONTHS = {
     "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
     "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
 }
+SHORT = {"en": [m[:3] for m in MONTHS["en"]], "es": [m[:3] for m in MONTHS["es"]],
+         "fr": ["janv", "févr", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov", "déc"]}
 NAMES = {"en": "English", "fr": "Français", "es": "Español"}
 _CORE = ["landing", "auth", "path", "here", "letters", "dates", "home", "sources", "desk"]
 FULL = {"fr": _CORE + ["cash", "poster", "stories"], "es": _CORE}

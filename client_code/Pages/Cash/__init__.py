@@ -153,7 +153,7 @@ class Cash(CashTemplate):
             cx = left + step * i
             cls = ("neg " if x["bank"] < 0 else "") + ("low" if x is r["low"] else "")
             out += "<g data-i='%d'><rect class='hit' x='%.1f' y='0' width='%.1f' height='262'/><rect class='bar %s' x='%.1f' y='%.1f' width='%.1f' height='%.1f' rx='3'/>" % (i, cx, step, cls, cx + 9, y, step - 18, tall)
-            out += "<text x='%.1f' y='240' text-anchor='middle'>%s</text>" % (cx + step / 2, esc(months[x["month"] - 1][:3]))
+            out += "<text x='%.1f' y='240' text-anchor='middle'>%s</text>" % (cx + step / 2, esc(lang.SHORT[lang.code()][x["month"] - 1]))
             if x["slow"]:
                 out += "<text class='slow' x='%.1f' y='256' text-anchor='middle'>%s</text>" % (cx + step / 2, esc(t("slow")))
             out += "</g>"
@@ -249,7 +249,7 @@ class Cash(CashTemplate):
 
     @handle("add_version", "click")
     def add_version_click(self, **event_args):
-        if not lifetime.gate(t("Several versions of the cash plan"), was_free=True):
+        if not lifetime.gate("Several versions of the cash plan", was_free=True):
             return
         name = t("Version %d") % (len(self.versions) + 1)
         self.versions.append({"name": name, "n": dict(self.n)})
