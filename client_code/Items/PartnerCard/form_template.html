@@ -1,0 +1,18 @@
+<article class="ndbb-partner">
+  <h3 data-en="" anvil:dom-node="name"></h3>
+  <p class="muted" anvil:dom-node="kind"></p>
+  <p data-en="" anvil:dom-node="about"></p>
+  <p><a target="_blank" rel="noopener" anvil:dom-node="url">Website</a></p>
+  <anvil-component type="Button" name="ask" prop:text="Ask to be contacted" prop:role='["btn", "btn-primary"]'></anvil-component>
+  <div class="ndbb-form" anvil:name="form_part">
+    <div class="ndbb-fields">
+      <label class="ui-field"><span>Your name</span><anvil-component type="TextBox" name="who"></anvil-component></label>
+      <label class="ui-field"><span>Email or phone</span><anvil-component type="TextBox" name="contact"></anvil-component></label>
+      <label class="ui-field"><span>Borough</span><anvil-component type="DropDown" name="borough"></anvil-component></label>
+    </div>
+    <label class="ui-field"><span>What do you need?</span><anvil-component type="TextArea" name="message"></anvil-component></label>
+    <anvil-component type="CheckBox" name="consent"></anvil-component>
+    <anvil-component type="Button" name="send" prop:text="Send my request" prop:role='["btn", "btn-primary"]'></anvil-component>
+  </div>
+  <p class="ndbb-flag" role="status" anvil:name="sent" ><span>Sent. Your code to take it back:</span> <b data-en="" anvil:dom-node="code"></b></p>
+</article>

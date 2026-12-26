@@ -1,0 +1,44 @@
+<anvil-form layout="Business_Buddy.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ndbb-page ndbb-dates">
+      <section class="ndbb-wrap ndbb-intro">
+        <h1>Deadline reminders</h1>
+        <p class="ndbb-lead">The dates that apply to your business for the next 14 months, and what each one depends on. Put them in your own calendar: we never send you anything.</p>
+        <p class="ndbb-for" anvil:name="plan_line"><i class="ic ic-rocket"></i><span>For your plan</span> <b anvil:dom-node="plan_name" data-en=""></b></p>
+      </section>
+      <section class="ndbb-wrap ndbb-duo ndbb-duo-top">
+        <div class="ndbb-form">
+          <h2>About your business</h2>
+          <div class="ndbb-fields">
+            <label class="ui-field" anvil:name="picker_field"><span>Launch plan</span><anvil-component type="DropDown" name="picker"></anvil-component></label>
+            <label class="ui-field"><span>Name and form</span><anvil-component type="DropDown" name="f_name"></anvil-component></label>
+            <label class="ui-field"><span>Start date</span><anvil-component type="TextBox" name="f_start"></anvil-component></label>
+            <label class="ui-field"><span>Year you registered (NEQ)</span><anvil-component type="DropDown" name="f_reg"></anvil-component></label>
+            <label class="ui-field" anvil:name="ye_field"><span>Company year-end</span><anvil-component type="DropDown" name="f_ye"></anvil-component></label>
+            <label class="ui-field"><span>GST and QST returns</span><anvil-component type="DropDown" name="f_gst"></anvil-component></label>
+          </div>
+          <anvil-component type="CheckBox" name="f_inst" prop:text="The tax office asked me for instalments"></anvil-component>
+          <anvil-component type="CheckBox" name="f_hire" prop:text="I have employees, or will soon"></anvil-component>
+          <label class="ui-field" anvil:name="hire_field"><span>First day of your first worker</span><anvil-component type="TextBox" name="f_first"></anvil-component></label>
+          <h3>Dates on your own papers</h3>
+          <div class="ndbb-fields">
+            <label class="ui-field"><span>MAPAQ permit: end date</span><anvil-component type="TextBox" name="f_mapaq"></anvil-component></label>
+            <label class="ui-field"><span>Alcohol permit: payment date</span><anvil-component type="TextBox" name="f_racj"></anvil-component></label>
+            <label class="ui-field"><span>Lease: last day to give notice</span><anvil-component type="TextBox" name="f_lease"></anvil-component></label>
+          </div>
+        </div>
+        <div>
+          <div class="ndbb-headrow"><h2 anvil:dom-node="count" role="status"></h2>
+            <div class="ui-row ndbb-noprint">
+              <anvil-component type="Button" name="ics_button" prop:text="Calendar file (.ics)" prop:role='["btn", "btn-primary", "ic-calendar"]'></anvil-component>
+              <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "ic-print"]'></anvil-component>
+            </div></div>
+          <anvil-component type="RepeatingPanel" name="dates_panel" prop:item_template="Business_Buddy.Items.DateRow" prop:role='["ndbb-datelist"]'></anvil-component>
+          <ul class="ndbb-missing" anvil:dom-node="missing"></ul>
+          <p class="small muted">When a tax date falls on a weekend or a public holiday, the next business day counts. The file has a reminder 14 days and 1 day before each date. If you change your answers, download it again.</p>
+          <p class="small muted">General information, not tax advice. Revenu Québec, the CRA and the Registraire can give your business other dates: their letters win.</p>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

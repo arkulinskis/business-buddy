@@ -1,8 +1,11 @@
 """The app starts here (anvil.yaml: startup module). One server call to learn who is signed in (Anvil's loading
 spinner shows meanwhile), the Privacy & Terms kit, then the page for the address in the browser bar."""
-import anvil.server
+import json
 
-from . import legal, router, state
+import anvil.server
+from anvil.js import window
+
+from . import lang, legal, router, state
 from . import session_guard
 
 session_guard.start()  # an expired server session reloads quietly instead of "Session expired, refresh now"
@@ -10,7 +13,11 @@ session_guard.start()  # an expired server session reloads quietly instead of "S
 LEGAL_THEME = {"accent": "#0f62fe"}  # colours for the Privacy & Terms page (match --c-brand in app.css)
 
 legal.setup(LEGAL_THEME)
+_texts = json.loads(window.BBL.load())  # waits for the French or Spanish texts when one of those is chosen
+lang.set_dict(_texts["lang"], _texts["dict"])
 state.set_me(anvil.server.call("get_me"))
 if state.me():
     legal.refresh_soon()
+from . import lifetime  # one-time unlock: free until the App Secret stripe_secret_key is set
+lifetime.handle_return()
 router.start()

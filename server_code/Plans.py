@@ -11,7 +11,7 @@ import anvil.server
 from anvil.tables import app_tables
 
 from . import common as C
-from . import DemoData, Library
+from . import DemoData, Facts, Library, Lifetime
 
 TASK = re.compile(r"^[a-z0-9][a-z0-9.\-]{1,60}$")
 MAX_PLANS = 12
@@ -57,6 +57,7 @@ def plan_dict(r, full=False):
     d["cost_once"] = round(sum(c.get("amount", 0) for c in costs if c.get("kind") != "monthly"), 2)
     d["cost_monthly"] = round(sum(c.get("amount", 0) for c in costs if c.get("kind") == "monthly"), 2)
     if full:
+        d["facts"] = Facts.read(r)
         d["notes"] = dict(r["notes"] or {})
         d["costs"] = costs
     return d
@@ -92,7 +93,10 @@ def create_plan(guide, title, area=None, target_date=None, costs=None):
     when = _date(target_date)
     if when is False:
         return C.fail("That opening date doesn't look right.")
-    if len(app_tables.plans.search(owner=me)) >= MAX_PLANS:
+    have = len(app_tables.plans.search(owner=me))
+    if have and not Lifetime.unlocked(me, was_free=True):   # the first plan is always free
+        return dict(C.fail("Your first plan is free. More plans are part of lifetime access."), locked=True)
+    if have >= MAX_PLANS:
         return C.fail("You already have %d plans. Delete one you don't need first." % MAX_PLANS)
     if C.rate_limited("create_plan", 20, 3600):
         return C.fail("That's a lot of new plans in one hour. Try again a bit later.")
@@ -194,5 +198,5 @@ def get_home():
     DemoData.ensure_loaded()
     me = C.require_user()
     rows = sorted(app_tables.plans.search(owner=me), key=lambda r: r["updated"] or r["created"], reverse=True)
-    return {"plans": [plan_dict(r) for r in rows], "saved": Library.saved_list(me), "popular": Library.popular(6),
-            "builders": len(set(r["owner"].get_id() for r in app_tables.plans.search() if r["owner"] is not None))}
+    return {"plans": [dict(plan_dict(r), facts=Facts.read(r)) for r in rows], "saved": Library.saved_list(me), "popular": Library.popular(6),
+            "builders": len(set(r["owner"].get_id() for r in app_tables.plans.search(is_demo=False) if r["owner"] is not None))}

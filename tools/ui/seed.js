@@ -21,7 +21,20 @@
     const tick = $('.au-card input[type=checkbox]'); if (tick && !tick.checked) tick.click();
     $$('.anvil-role-btn-block button').find((b) => /Create account/.test(b.textContent)).click();
     await until(() => location.hash === '#home' && window.UI_READY, 'home', 60000);
-    window.SEED = { home: '#home' };
+    // a café in Le Plateau-Mont-Royal with an opening date, then its permit path answers and a few ticks
+    window.UI_READY = false; location.hash = '#plan/new/cafe';
+    await until(() => window.UI_READY && $('.pl-new input[type=date]'), 'new plan');
+    const area = $$('.pl-new select')[1];
+    area.value = Array.from(area.options).find((o) => /Plateau/.test(o.textContent)).value; area.dispatchEvent(new Event('change', { bubbles: true }));
+    type($('.pl-new input[type=date]'), new Date(Date.now() + 120 * 864e5).toISOString().slice(0, 10));
+    $$('.pl-new button').find((b) => /Create my plan/.test(b.textContent)).click();
+    await until(() => /^#plan\/(?!new)/.test(location.hash) && window.UI_READY, 'plan', 60000);
+    const id = location.hash.split('/')[1];
+    window.UI_READY = false; location.hash = '#path/' + id;
+    await until(() => window.UI_READY && $('.ndbb-step'), 'permit path');
+    for (const w of [/sign$/i, /Employees/]) { const c = $$('.bb-chip').find((b) => w.test(b.textContent.trim())); if (c) { c.click(); await sleep(500); } }
+    for (let i = 0; i < 3; i++) { $$('.ndbb-tick input')[i].click(); await sleep(700); }
+    window.SEED = { home: '#home', plan: '#plan/' + id, path: '#path/' + id, dates: '#dates/' + id, cash: '#cash/' + id };
     return window.SEED;
   } catch (e) {
     return { error: String(e && e.message || e) };

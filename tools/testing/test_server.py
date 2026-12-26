@@ -79,7 +79,8 @@ me = call("get_me")
 assert me["name"] == "Ana" and me["is_admin"] is False
 assert ana["last_seen"] is not None
 as_user(bob)
-assert call("get_me")["name"] == "Bob", "a name comes from the email when none is set"
+assert call("get_me")["name"] == "", "a name is never built from the email address"
+assert M["common"].name_of(bob) == "Someone"
 bad(call("update_profile", " x "))
 assert ok(call("update_profile", "  Bob   Stone "))["me"]["name"] == "Bob Stone"
 
@@ -188,7 +189,8 @@ bad(call("update_plan", pid, "B", "Verdun", "2027-01-01"))
 bad(call("update_plan", pid, "Bakery", "Verdun", "1800-01-01"))
 assert call("page_state", "guide", "bakery")["plan"]["id"] == pid, "the guide page knows your plan"
 home = call("get_home")
-assert [x["id"] for x in home["plans"]] == [pid] and home["saved"][0]["slug"] == "gst-qst" and home["builders"] >= 5
+assert [x["id"] for x in home["plans"]] == [pid] and home["saved"][0]["slug"] == "gst-qst" and home["builders"] == 1, "demo people are not counted"
+assert home["popular"][0]["views"] < 10, "demo views are never shown as real reads"
 assert len(call("list_plans")["plans"]) == 1
 as_user(bob)
 for fn, args in [("get_plan", (pid,)), ("set_task", (pid, "idea.talk", True)), ("set_note", (pid, "idea.talk", "x")),
@@ -242,6 +244,93 @@ for kind, views in DD.DEMO_VIEWS.items():
     for s in views:
         assert s in slugs, "demo view slug %s missing from the content" % s
 
+# ---------------------------------------------------------------------------------- plan facts, source checks, letters
+as_user(None)
+for fn, args in [("set_facts", ("x", "path", {})), ("confirm_source", ("occ", "note")), ("my_stories", ()), ("send_story", ({}, True)), ("admin_partners", ())]:
+    assert denied(fn, *args), fn
+as_user(ana)
+fp = ok(call("create_plan", "cafe", "Facts plan"))["plan"]
+assert fp["facts"] == {}
+f = ok(call("set_facts", fp["id"], "path", {"type": "cafe", "borough": "Verdun", "evil": {"a": {"b": {"c": {"d": 1}}}}, "long": "x" * 999}))["facts"]
+assert f["path"]["borough"] == "Verdun" and len(f["path"]["long"]) == 120
+bad(call("set_facts", fp["id"], "nope", {}))
+bad(call("set_facts", fp["id"], "path", "text"))
+bad(call("set_facts", fp["id"], "cash", {"versions": [{}, {}, {}, {}]}))
+ok(call("set_facts", fp["id"], "cash", {"versions": [{"name": "A", "cash": 90000}]}))
+tok = ok(call("create_share", fp["id"], True))["share"]["token"]
+as_user(None)
+shared = json.dumps(call("get_shared_plan", tok))
+assert "90000" not in shared and "facts" not in shared and "costs" not in shared and "@" not in shared, "a shared link never carries the budget, the cash plan or an email"
+as_user(bob)
+bad(call("set_facts", fp["id"], "path", {}), "bob can't write Ana's answers")
+assert denied("confirm_source", "occ", "a long enough note")
+as_user(admin)
+bad(call("confirm_source", "occ", "short"))
+bad(call("confirm_source", "../x", "a long enough note"))
+ok(call("confirm_source", "occ.PMR", "Compared the fee and the 14 days"))
+as_user(None)
+assert list(call("source_checks")) == ["occ.PMR"]
+L = call("letters_list")
+assert L["unlocked"] and len(L["letters"]) == 6
+_real = M["Lifetime"].unlocked
+M["Lifetime"].unlocked = lambda *a, **k: False
+try:
+    L = call("letters_list")
+    assert not L["unlocked"] and all("body" not in x for x in L["letters"])
+    as_user(ana)
+    assert call("create_plan", "cafe", "Second")["locked"], "the second plan is paid while the sale is on"
+    assert call("set_facts", fp["id"], "cash", {"versions": [{}, {}]})["locked"]
+    ok(call("set_facts", fp["id"], "cash", {"versions": [{}]}))
+finally:
+    M["Lifetime"].unlocked = _real
+
+# ---------------------------------------------------------------------------------- partners and stories
+as_user(None)
+assert call("community") == {"partners": [], "stories": 0}, "nothing shows until something real is entered"
+bad(call("partner_request", "x", "Sam", "sam@example.com", "", "", "I need an accountant", True))
+as_user(admin)
+bad(call("admin_save_partner", None, {"name": "No site"}))
+pa = ok(call("admin_save_partner", None, {"name": "Test Partner", "url": "https://example.com", "kind": "accountant"}))["partner"]
+as_user(None)
+assert call("community")["partners"] == [], "a partner is off until it is switched on"
+as_user(admin)
+ok(call("admin_save_partner", pa["id"], {"name": "Test Partner", "url": "https://example.com", "kind": "accountant", "active": True}))
+as_user(None)
+assert "Test Partner" in call("community")["partners"][0]["consent"]
+bad(call("partner_request", pa["id"], "Sam", "sam@example.com", "tax", "Verdun", "I need an accountant", False), "no consent, no request")
+bad(call("partner_request", pa["id"], "Sam", "call me", "tax", "Verdun", "I need an accountant", True))
+code = ok(call("partner_request", pa["id"], "Sam", "514 555 0101", "tax", "Verdun", "I need an accountant", True))["code"]
+as_user(admin)
+rq = call("admin_partners")["requests"][0]
+assert rq["consent"].startswith("I agree") and rq["consent_at"]
+ok(call("admin_request_status", rq["id"], "passed"))
+as_user(None)
+bad(call("withdraw_request", "BB-NOPE"))
+assert ok(call("withdraw_request", code.lower()))["passed"] is True
+as_user(admin)
+rq = call("admin_partners")["requests"][0]
+assert rq["name"] == "" and rq["contact"] == "" and rq["message"] == ""
+bad(call("admin_request_status", rq["id"], "passed"), "withdrawn: nothing may be passed on")
+as_user(ana)
+story = {"shown_name": "Ana", "business": "Test shop", "delay": "The borough asked for a new plan of the space.", "advice": "I would ask the permit counter before the lease.", "url": "javascript:alert(1)"}
+bad(call("send_story", story, False), "no permission, no story")
+bad(call("send_story", {"business": "x"}, True))
+sid = ok(call("send_story", story, True))["story"]["id"]
+as_user(None)
+assert call("list_stories")["stories"] == [] and call("community")["stories"] == 0
+as_user(bob)
+bad(call("take_back_story", sid))
+assert denied("admin_story_status", sid, "approved")
+as_user(admin)
+ok(call("admin_story_status", sid, "approved"))
+as_user(None)
+pub = call("list_stories")["stories"]
+assert len(pub) == 1 and pub[0]["url"] == "" and "@" not in json.dumps(pub)
+as_user(ana)
+ok(call("take_back_story", sid))
+as_user(None)
+assert call("list_stories")["stories"] == []
+
 # ---------------------------------------------------------------------------------- Privacy & Terms
 if "legal_server" in M:
     as_user(ana)
@@ -252,7 +341,8 @@ if "legal_server" in M:
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
-PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "page_state", "vote", "get_popular", "get_shared_plan"}
+PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "page_state", "vote", "get_popular", "get_shared_plan", "lifetime_status", "lifetime_confirm",
+          "source_checks", "community", "partner_request", "withdraw_request", "list_stories", "letters_list"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

@@ -1,0 +1,18 @@
+<anvil-form layout="Business_Buddy.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ndbb-page ndbb-sources">
+      <section class="ndbb-wrap ndbb-intro">
+        <h1>Sources and check dates</h1>
+        <p class="ndbb-lead">Every rule and fee here comes from an official page. The date is the day a person last opened that page and compared it. It never moves by itself, so an old date stays old.</p>
+        <p anvil:dom-node="count"></p>
+        <div class="ui-row"><anvil-component type="TextBox" name="search_box" prop:placeholder="Search a source or borough"></anvil-component></div>
+      </section>
+      <section class="ndbb-wrap">
+        <p class="ndbb-flag" anvil:name="admin_note">You are an admin: open a page, compare it with what the app says, then confirm it with a short note. The oldest pages come first.</p>
+        <anvil-component type="RepeatingPanel" name="list_panel" prop:item_template="Business_Buddy.Items.SourceRow" prop:role='["ndbb-srclist"]'></anvil-component>
+        <p class="muted" anvil:name="none">No source matches that.</p>
+        <p class="small muted">The 30 guides have their own sources at the bottom of each guide. Something changed? Tell us with the feedback button.</p>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

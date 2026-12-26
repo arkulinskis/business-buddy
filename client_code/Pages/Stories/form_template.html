@@ -1,0 +1,33 @@
+<anvil-form layout="Business_Buddy.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ndbb-page ndbb-stories">
+      <section class="ndbb-wrap ndbb-intro">
+        <h1>Shop opening stories</h1>
+        <p class="ndbb-lead">Real owners in Montréal on what took longest, what it cost and what they would do differently. Each story is sent by the owner, with written permission, and read by a person before it shows.</p>
+        <p class="muted" anvil:name="none">No story is published yet. We will not make one up. Did you open a shop? Yours can be the first.</p>
+      </section>
+      <section class="ndbb-wrap"><anvil-component type="RepeatingPanel" name="list_panel" prop:item_template="Business_Buddy.Items.StoryCard" prop:role='["ndbb-storylist"]'></anvil-component></section>
+      <section class="ndbb-wrap" anvil:name="mine_part">
+        <h2>Your stories</h2>
+        <anvil-component type="RepeatingPanel" name="mine_panel" prop:item_template="Business_Buddy.Items.StoryCard" prop:role='["ndbb-storylist"]'></anvil-component>
+      </section>
+      <section class="ndbb-wrap ndbb-narrow" id="send" anvil:name="form_part">
+        <h2>Tell your story</h2>
+        <div class="ndbb-fields">
+          <label class="ui-field"><span>Name of the shop</span><anvil-component type="TextBox" name="business"></anvil-component></label>
+          <label class="ui-field"><span>Your name, as it should show</span><anvil-component type="TextBox" name="shown_name"></anvil-component></label>
+          <label class="ui-field"><span>Type of business</span><anvil-component type="DropDown" name="guide"></anvil-component></label>
+          <label class="ui-field"><span>Borough</span><anvil-component type="DropDown" name="borough"></anvil-component></label>
+          <label class="ui-field"><span>How long from idea to opening?</span><anvil-component type="TextBox" name="months"></anvil-component></label>
+          <label class="ui-field"><span>Website of the shop (optional)</span><anvil-component type="TextBox" name="url" prop:placeholder="https://"></anvil-component></label>
+        </div>
+        <label class="ui-field"><span>What took longest?</span><anvil-component type="TextArea" name="delay"></anvil-component></label>
+        <label class="ui-field"><span>What did it cost, if you want to say?</span><anvil-component type="TextArea" name="cost"></anvil-component></label>
+        <label class="ui-field"><span>What would you do differently?</span><anvil-component type="TextArea" name="advice"></anvil-component></label>
+        <anvil-component type="CheckBox" name="permission"></anvil-component>
+        <anvil-component type="Button" name="send_button" prop:text="Send my story" prop:role='["btn", "btn-primary"]'></anvil-component>
+      </section>
+      <section class="ndbb-wrap" anvil:name="guest_part"><a class="ui-btn primary" href="#auth/signup">Create a free account to tell your story</a></section>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,25 @@
+<anvil-form layout="Business_Buddy.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ndbb-page ndbb-poster">
+      <section class="ndbb-wrap ndbb-intro ndbb-noprint">
+        <h1>Opening poster</h1>
+        <p class="ndbb-lead">A poster for your window, in French first. If you add English, it stays at half the size of the French, as Québec asks for signs.</p>
+      </section>
+      <section class="ndbb-wrap ndbb-duo ndbb-duo-top">
+        <div class="ndbb-form ndbb-noprint">
+          <anvil-component type="RepeatingPanel" name="kind_panel" prop:item_template="Business_Buddy.Items.Question" prop:role='["ndbb-qs"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="fields_panel" prop:item_template="Business_Buddy.Items.FieldRow" prop:role='["ndbb-fields"]'></anvil-component>
+          <anvil-component type="CheckBox" name="english" prop:text="Add English underneath, at half the size"></anvil-component>
+          <anvil-component type="Button" name="print_button" prop:text="Print the poster" prop:role='["btn", "btn-primary", "ic-print"]'></anvil-component>
+          <p class="small muted">What you type stays on this page. Rule: French must take at least twice the space of another language and be as easy to see. <a href="#sources" anvil:dom-node="link" target="_blank" rel="noopener">OQLF page on signs</a></p>
+        </div>
+        <div class="ndbb-sheet" data-en="" lang="fr">
+          <p class="p-fr" anvil:dom-node="fr"></p>
+          <p class="p-en" lang="en" anvil:dom-node="en"></p>
+          <p class="p-name" anvil:dom-node="name"></p>
+          <div class="p-info"><p anvil:dom-node="when"></p><p anvil:dom-node="where"></p><p anvil:dom-node="contact"></p></div>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

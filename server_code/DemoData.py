@@ -10,6 +10,7 @@ Task ids must match the checklist ids in web/pages/_kb_core.html (universal task
 import datetime as dt
 
 from anvil.tables import app_tables
+import anvil.tables as tables
 
 from . import common as C
 
@@ -59,6 +60,13 @@ def state():
 
 def ensure_loaded():
     """Call from the app's main data callables: loads the demo once, unless an admin removed it."""
+    if state() == "never":
+        _load_once()
+
+
+@tables.in_transaction
+def _load_once():
+    """Two first visitors at the same moment: the second transaction sees "loaded" and stops, so nothing doubles."""
     if state() == "never":
         load()
 

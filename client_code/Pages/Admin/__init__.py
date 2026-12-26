@@ -1,9 +1,11 @@
 from anvil import *
 
 from ._anvil_designer import AdminTemplate
-from ... import bb, state
+from ... import bb, lang, official, state
+from ...Dialogs.LifetimeSales import LifetimeSales
+from ...Items.PathStep import fill_list
 
-TABS = ["overview", "content", "feedback", "users", "demo"]
+TABS = ["overview", "content", "feedback", "partners", "stories", "users", "demo"]
 
 
 class Admin(AdminTemplate):
@@ -16,9 +18,9 @@ class Admin(AdminTemplate):
         self.tab = args[0] if args and args[0] in TABS else "overview"
         self._filter = "new"
         parts = {"overview": self.overview_part, "content": self.content_part, "feedback": self.feedback_part,
-                 "users": self.users_part, "demo": self.demo_part}
+                 "partners": self.partners_part, "stories": self.stories_part, "users": self.users_part, "demo": self.demo_part}
         tabs = {"overview": self.tab_overview, "content": self.tab_content, "feedback": self.tab_feedback,
-                "users": self.tab_users, "demo": self.tab_demo}
+                "partners": self.tab_partners, "stories": self.tab_stories, "users": self.tab_users, "demo": self.tab_demo}
         for name in TABS:
             parts[name].visible = name == self.tab
             tabs[name].classes["on"] = name == self.tab
@@ -34,6 +36,29 @@ class Admin(AdminTemplate):
         self.s_votes.text = str(d["votes"])
         self.demo_line.text = "Demo data is %s (%d demo people). Manage it in the Demo data tab." % (
             d["demo"]["state"], d["demo"]["counts"].get("users", 0))
+
+        seen = state.call_quiet("source_checks") or {}
+        rows = sorted((official.checked(s, seen), official.source(s)["title"], official.source(s).get("borough") or "") for s in official.all_ids())
+        fill_list(self.dom_nodes["oldest"], ["%s: %s %s" % (lang.date(d), title, b) for d, title, b in rows[:12]])
+
+    @handle("sales_button", "click")
+    def sales_button_click(self, **event_args):
+        alert(LifetimeSales(), buttons=[], role="app-dialog", large=True)
+
+    # ---- partners and stories (Community.py)
+    def _partners(self):
+        d = state.call("admin_partners")
+        self.partners_setup.visible = not d["ready"]
+        self.new_partner.items = [{"host": self}]
+        self.partners_panel.items = [dict(p, host=self) for p in d["partners"]]
+        self.partners_h.visible = bool(d["partners"])
+        self.requests_panel.items = d["requests"]
+        self.no_requests.visible = not d["requests"]
+
+    def _stories(self):
+        d = state.call("admin_stories")
+        self.stories_panel.items = [dict(s, admin=True, host=self) for s in d["stories"]]
+        self.no_stories.visible = not d["stories"]
 
     # ---- content
     def _content(self):

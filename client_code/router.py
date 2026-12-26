@@ -11,7 +11,7 @@ import anvil
 import anvil.js
 from anvil.js import window
 
-from . import state
+from . import lang, state
 
 PAGES = {
     "landing": (None, "How to start a small business in Montréal"),
@@ -22,6 +22,15 @@ PAGES = {
     "topic": (None, "Basics"),
     "glossary": (None, "Glossary"),
     "tools": (None, "Tools"),
+    "path": (None, "My permit path"),
+    "here": (None, "Can I open here?"),
+    "letters": (None, "Letters in French"),
+    "dates": (None, "Deadline reminders"),
+    "cash": (None, "First-year cash plan"),
+    "poster": (None, "Opening poster"),
+    "sources": (None, "Sources and check dates"),
+    "stories": (None, "Shop opening stories"),
+    "desk": (None, "People who can help"),
     "home": ("user", "Home"),
     "plan": ("user", "Launch plan"),
     "profile": ("user", "Your profile"),
@@ -29,10 +38,11 @@ PAGES = {
     "shared": (None, "Shared launch plan"),
 }
 # The main menu (header + phone tab bar): (page, label, icon, who). Visitors see the public ones.
-NAV = [("home", "Home", "home", "user"), ("library", "Guides", "grid", None), ("basics", "Basics", "map", None),
-       ("tools", "Tools", "sliders", None)]
+NAV = [("home", "Home", "home", "user"), ("path", "Permit path", "stamp", None), ("library", "Guides", "grid", None),
+       ("tools", "Tools", "sliders", None), ("basics", "Basics", "map", None)]
 # Detail pages light up their section in the menus: a guide under Guides, a topic under Basics, a plan under Home.
-PARENT = {"guide": "library", "topic": "basics", "glossary": "basics", "plan": "home"}
+PARENT = {"guide": "library", "topic": "basics", "glossary": "basics", "plan": "home", "here": "tools", "letters": "tools", "dates": "tools",
+          "cash": "tools", "poster": "tools"}
 APP_NAME = "Business Buddy"
 _r: dict = {"after": "", "listening": False}
 
@@ -40,7 +50,7 @@ _r: dict = {"after": "", "listening": False}
 def nav_links(page):
     me = state.me()
     active = PARENT.get(page, page)
-    return [{"page": p, "label": label, "icon": icon, "on": p == active} for p, label, icon, who in NAV if me or not who]
+    return [{"page": p, "label": lang.shell(label), "icon": icon, "on": p == active} for p, label, icon, who in NAV if me or not who]
 
 
 def _title(name, args):
@@ -50,7 +60,7 @@ def _title(name, args):
         info = bb.guide_info(args[0]) if name == "guide" else bb.topic_info(args[0])
         if info:
             return info.get("name") or info.get("title") or PAGES[name][1]
-    return PAGES[name][1]
+    return lang.t(PAGES[name][1])
 
 
 def _form(name):
@@ -79,6 +89,33 @@ def _form(name):
     if name == "tools":
         from .Pages.Tools import Tools
         return Tools
+    if name == "path":
+        from .Pages.Path import Path
+        return Path
+    if name == "here":
+        from .Pages.Here import Here
+        return Here
+    if name == "letters":
+        from .Pages.Letters import Letters
+        return Letters
+    if name == "dates":
+        from .Pages.Dates import Dates
+        return Dates
+    if name == "cash":
+        from .Pages.Cash import Cash
+        return Cash
+    if name == "poster":
+        from .Pages.Poster import Poster
+        return Poster
+    if name == "sources":
+        from .Pages.Sources import Sources
+        return Sources
+    if name == "stories":
+        from .Pages.Stories import Stories
+        return Stories
+    if name == "desk":
+        from .Pages.Desk import Desk
+        return Desk
     if name == "home":
         from .Pages.Home import Home
         return Home
@@ -115,6 +152,8 @@ def show():
     name, args = parse(window.location.hash)
     if name not in PAGES:
         name, args = home_page(), []
+    if name == "tools" and args and args[0] == "lease":   # its old address
+        name, args = "here", []
     who = PAGES[name][0]
     if who == "guest" and state.me():
         name, args = "home", []
@@ -124,6 +163,7 @@ def show():
     elif who == "admin" and not state.is_admin():
         state.toast("That page is for admins only.", "error")
         name, args = "home", []
+    window.BBL.english = not lang.for_page(name)   # set before the page is built: bb-i18n.js leaves it in English
     window.document.title = _title(name, args) + " · " + APP_NAME
     window.UI_READY = False
     page = _form(name)(args=args)

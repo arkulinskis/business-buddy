@@ -116,11 +116,13 @@ def saved_list(me):
 
 
 def popular(limit=6):
-    """The most-viewed guides (counts include the demo rows)."""
-    totals = {}
+    """The guides people open most. Demo rows only decide the order until there are real visits; "views" counts real ones."""
+    totals, real = {}, {}
     for r in app_tables.page_stats.search(kind="guide"):
         totals[r["slug"]] = totals.get(r["slug"], 0) + (r["views"] or 0)
-    return [{"slug": s, "views": int(v)} for s, v in sorted(totals.items(), key=lambda kv: -kv[1])[:limit]]
+        if not r["is_demo"]:
+            real[r["slug"]] = real.get(r["slug"], 0) + (r["views"] or 0)
+    return [{"slug": s, "views": int(real.get(s, 0))} for s, v in sorted(totals.items(), key=lambda kv: -kv[1])[:limit]]
 
 
 @anvil.server.callable

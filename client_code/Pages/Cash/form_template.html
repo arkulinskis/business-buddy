@@ -1,0 +1,57 @@
+<anvil-form layout="Business_Buddy.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ndbb-page ndbb-cash">
+      <section class="ndbb-wrap ndbb-intro">
+        <h1>First-year cash plan</h1>
+        <p class="ndbb-lead">Type your own numbers and see your bank account at the end of each of the first twelve months, with the slow months counted.</p>
+        <p class="ndbb-for" anvil:name="plan_line"><i class="ic ic-rocket"></i><span>For your plan</span> <b anvil:dom-node="plan_name" data-en=""></b></p>
+        <p class="ndbb-flag" anvil:name="example_note">These numbers are invented, for a made-up coffee shop. They show how the sheet works and are not prices to expect.</p>
+      </section>
+      <section class="ndbb-wrap ndbb-duo ndbb-duo-top ndbb-cashduo">
+        <div class="ndbb-form ndbb-noprint">
+          <label class="ui-field" anvil:name="picker_field"><span>Launch plan</span><anvil-component type="DropDown" name="picker"></anvil-component></label>
+          <h2>Your numbers</h2>
+          <anvil-component type="RepeatingPanel" name="num_panel" prop:item_template="Business_Buddy.Items.NumField" prop:role='["ndbb-nums"]'></anvil-component>
+          <label class="ui-field"><span>Opening month</span><anvil-component type="DropDown" name="start_box"></anvil-component></label>
+          <anvil-component type="RepeatingPanel" name="slow_panel" prop:item_template="Business_Buddy.Items.Question" prop:role='["ndbb-qs"]'></anvil-component>
+          <div class="ui-row">
+            <anvil-component type="Button" name="budget_button" prop:text="Use the budget of my plan" prop:role='["btn", "btn-sm"]'></anvil-component>
+            <anvil-component type="Button" name="example_button" prop:text="Show the invented example" prop:role='["btn", "btn-sm"]'></anvil-component>
+            <anvil-component type="Button" name="clear_button" prop:text="Start empty" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+          </div>
+          <p class="small muted" anvil:dom-node="where"></p>
+        </div>
+        <div>
+          <div class="ndbb-versions ndbb-noprint" role="group" aria-label="Saved versions">
+            <anvil-component type="RepeatingPanel" name="ver_panel" prop:item_template="Business_Buddy.Items.Chip" prop:role='["tl-opts"]'></anvil-component>
+            <anvil-component type="Button" name="add_version" prop:text="Save another version" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component>
+          </div>
+          <p class="ndbb-low" anvil:dom-node="headline" role="status"></p>
+          <p anvil:dom-node="explain"></p>
+          <div class="ndbb-scen">
+            <anvil-component type="RepeatingPanel" name="scen_panel" prop:item_template="Business_Buddy.Items.Chip" prop:role='["tl-opts"]'></anvil-component>
+          </div>
+          <figure class="ndbb-chart">
+            <figcaption anvil:dom-node="chart_title"></figcaption>
+            <div anvil:dom-node="chart"></div>
+            <p class="small" anvil:dom-node="readout" aria-live="polite"></p>
+          </figure>
+        </div>
+      </section>
+      <section class="ndbb-wrap">
+        <div class="ndbb-headrow"><h2>Month by month</h2>
+          <div class="ui-row ndbb-noprint">
+            <anvil-component type="Button" name="csv_button" prop:text="Spreadsheet file (.csv)" prop:role='["btn", "ic-download"]'></anvil-component>
+            <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "ic-print"]'></anvil-component>
+          </div></div>
+        <div class="ndbb-scroll" tabindex="0" role="region" aria-label="Month by month" anvil:dom-node="table"></div>
+        <h2>The three cases side by side</h2>
+        <div class="ndbb-scroll" tabindex="0" role="region" aria-label="The three cases side by side" anvil:dom-node="cases"></div>
+        <div anvil:name="versions_part"><h2>Your versions side by side</h2><div class="ndbb-scroll" tabindex="0" role="region" aria-label="Your versions side by side" anvil:dom-node="versions"></div></div>
+        <h2>How each number is worked out</h2>
+        <dl class="ndbb-how" anvil:dom-node="how"></dl>
+        <p class="small muted">Leave the GST and QST you collect out of these numbers: that money is not yours. Income tax is not counted either. This is arithmetic on your own numbers, not advice. An accountant or PME MTL can look at it with you: <a href="#desk">people who can help</a>.</p>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

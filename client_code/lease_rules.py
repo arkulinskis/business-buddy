@@ -1,26 +1,22 @@
-"""Before you sign the lease (#tools/lease): the rules, as pure Python (no Anvil, no browser), so they can be unit-tested.
+"""Can I open here? (#here): the rules for one space, as pure Python (no Anvil, no browser), so they can be unit-tested.
 
-    QUESTIONS                 9 questions: (key, label, [[value, label, icon?], ...])
-    evaluate(answers) -> {"answered", "verdict": red|amber|green|None, "headline", "summary",
-                          "ask": [item], "lease": [item], "order": [item]}
+    questions()               9 questions in the page's language: (key, label, [[value, label, icon?], ...])
+    evaluate(answers) -> {"answered", "total", "verdict": red|amber|green|None, "headline", "summary",
+                          "ask": [item], "lease": [item], "order": [item], "facts": [(label, text, source id)]}
     item = {"level": "red"|"amber"|"green", "title", "text", "url" (official page or ""), "topic" (Basics slug or "")}
+    script(answers) -> [{"fr": a sentence to say at the counter, "means": what it means}]
+answers also carries "borough" (name), "type" (guide slug) and "address". Borough fees, limits and times come from
+official.py (each with its own check date). What one borough's page says is never told as a rule for all of them."""
+from . import lang, official as O
 
-Every fact is from the official pages linked on the items (checked 2026-11-20): montreal.ca "Open a business or launch a
-company" (check zoning BEFORE renting; the renovation permit may be required for the occupancy permit; a sign needs the
-occupancy certificate or an application), montreal.ca occupancy permit (tied to the premises AND the operator, so a new
-operator needs a new one; a conversion permit may come first for new premises, a change of use or work; a bar or
-restaurant needs it before the RACJ liquor permit), montreal.ca sign permit (PIIA review by the CCU in some areas; a new
-owner keeping an old sign needs a permit), quebec.ca MAPAQ permits (no sales before the permit; 2-6 weeks; check with
-the municipality first) and CBC on Côte-des-Neiges-NDG's fast-food streets.
-"""
-
+t = lang.t
 OPEN = "https://montreal.ca/en/articles/open-business-or-launch-company-18507"
 OCC = "https://montreal.ca/en/how-to/get-occupancy-permit-commercial-industrial-or-professional-activity"
 RENO = "https://montreal.ca/articles/renovations-combien-coute-un-permis-2715"
-SIGN = "https://montreal.ca/en/how-to/obtaining-commercial-sign-permit"
-TERRACE = "https://montreal.ca/services/terrasse-commerciale-sur-le-domaine-public"
-MAPAQ = "https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industrie-bioalimentaire/permis-alimentaires/permis-restauration-vente-detail"
-RACJ = "https://www.racj.gouv.qc.ca/"
+SIGN = O.SIGN_EN
+TERRACE = O.TERR_EN
+MAPAQ = O.SOURCES["mapaq"]["url"]
+RACJ = O.SOURCES["racjfee"]["url"]
 FASTFOOD = "https://www.cbc.ca/news/canada/montreal/supreme-court-cdn-ndg-fast-food-1.6397287"
 
 QUESTIONS = [
@@ -43,14 +39,35 @@ KEYS = [q[0] for q in QUESTIONS]
 RANK = {"red": 2, "amber": 1, "green": 0}
 
 
+def questions():
+    return [(k, t(label), [[o[0], t(o[1])] + list(o[2:]) for o in opts]) for k, label, opts in QUESTIONS]
+
+
 def _item(level, title, text, url="", topic=""):
-    return {"level": level, "title": title, "text": text, "url": url, "topic": topic}
+    return {"level": level, "title": t(title), "text": t(text), "url": url, "topic": topic}
 
 
 def evaluate(answers):
     a = {k: (answers or {}).get(k) for k in KEYS}
     answered = len([k for k in KEYS if a[k]])
-    ask, lease, order = [], [], []
+    ask, lease, order, facts = [], [], [], []
+    b = O.borough((answers or {}).get("borough"))
+    typ = (answers or {}).get("type") or ""
+    served = typ == "cafe" or (a["food"] == "prep")
+    if b:
+        code = b["c"]
+        if b.get("resto") and served:
+            facts.append((t("Occupancy permit"), t("%s for a restaurant, %s for most other uses.") % (lang.money(b["resto"]), lang.money(O.occ_fee(b))), "occ." + code))
+        else:
+            facts.append((t("Occupancy permit"), t("%s, set by this borough.") % lang.money(O.occ_fee(b)), "occ." + code))
+        facts.append((t("Time"), t(b["wait"]) if b.get("wait") else t("This borough's page gives no waiting time. Ask at the counter."), "occ." + code))
+        facts.append((t("Sign"), t("At least %s for one sign") % lang.money(b["sign"]) + ".", "sign." + code))
+        facts.append((t("Permit counter"), b["counter"] or t("Not on the page. Call 311 and ask for the permit counter."), "occ." + code))
+        for n in b["notes"]:
+            facts.append((t("Good to know"), t(n), "occ." + code))
+        if b.get("quota") and (served or typ in ("bakery", "catering", "food-truck")):
+            ask.append(_item("red" if a["confirmed"] != "written" else "amber", "This borough limits businesses like yours", b["quota"],
+                             O.link("occ." + code), "occupancy-permit"))
 
     # ---- the use: zoning, the space's history
     if a["confirmed"] == "no":
@@ -122,7 +139,7 @@ def evaluate(answers):
 
     if a["food"] in ("products", "prep"):
         kind = "restaurant" if a["food"] == "prep" else "retail"
-        ask.append(_item("amber", "MAPAQ %s permit: no sales before it arrives" % kind,
+        ask.append(_item("amber", "MAPAQ restaurant permit: no sales before it arrives" if kind == "restaurant" else "MAPAQ retail permit: no sales before it arrives",
                          "The permit must reach you before you start and be displayed; processing takes 2 to 6 weeks. MAPAQ "
                          "asks you to check with the municipality that a food business is allowed at the address first.",
                          MAPAQ, "food-permits"))
@@ -134,7 +151,7 @@ def evaluate(answers):
     if a["sign"] == "yes":
         lease.append(_item("amber", "Your right to a sign",
                            "Write down where your sign may go on the building. Keeping the previous business's sign also "
-                           "needs a permit in your name, and French must be markedly predominant.", SIGN, "french-rules"))
+                           "needs a permit in your name. French must take at least twice the space of any other language.", SIGN, "french-rules"))
     if a["terrace"] == "yes":
         lease.append(_item("amber", "The landlord's OK for a terrace",
                            "Terrace rules depend on the borough, your activity and where it is (private land or the "
@@ -151,19 +168,20 @@ def evaluate(answers):
     # ---- permits, in order: the certificate of occupancy always comes first
     conv = a["reno"] in ("inside", "facade") or a["prev"] in ("other", "home", "empty", "unknown")
     order.append(_item("amber" if conv else "green", "Certificate of occupancy (certificat d'occupation)",
-                       ("With your renovation (conversion) permit: the borough may require it first. " if conv else "")
-                       + "Every business address needs one, even a home office; the borough contacts you within 14 days "
-                       "of applying.", OCC, "occupancy-permit"))
+                       "Every business address needs one, even a home office. With building work or a new use, the borough may "
+                       "ask for a renovation (conversion) permit first." if conv else
+                       "Every business address needs one, even a home office.", OCC, "occupancy-permit"))
     if a["alcohol"] == "yes":
         order.append(_item("amber", "Alcohol permit (RACJ), after the occupancy permit",
                            "Montréal says a bar or restaurant must have its occupancy permit before applying to the Régie "
                            "des alcools, des courses et des jeux.", RACJ, "food-permits"))
     if a["sign"] == "yes":
         order.append(_item("green", "Sign permit",
-                           "Receivable only with a valid occupancy permit or proof you applied for one.", SIGN,
+                           "This borough wants the occupancy permit, or proof that you asked for it, first." if b and b.get("sign_occ") else
+                           "Some boroughs want the occupancy permit, or proof that you asked for it, first. Ask yours.", SIGN,
                            "signs-renovations"))
     if a["terrace"] == "yes":
-        order.append(_item("green", "Terrace permit", "Seasonal, from the borough; apply before spring.", TERRACE,
+        order.append(_item("green", "Terrace permit", "For tables on the sidewalk or street. Each borough sets its own fee.", TERRACE,
                            "signs-renovations"))
     if a["food"] in ("products", "prep"):
         order.append(_item("amber", "MAPAQ food permit", "Before your first sale, displayed where customers can see it.",
@@ -180,5 +198,38 @@ def evaluate(answers):
                                                "or from the borough, before you sign."),
         "green": ("Looks ready", "Keep the borough's confirmation and the permit clause in your lease, and you're set."),
     }[verdict]
-    return {"answered": answered, "total": len(KEYS), "verdict": verdict, "headline": headline, "summary": summary,
+    return {"facts": facts, "answered": answered, "total": len(KEYS), "verdict": verdict, "headline": t(headline), "summary": t(summary),
             "ask": ask, "lease": lease, "order": order}
+
+
+# How to say the business in a French sentence ("ouvrir ...")
+TYPE_FR = {
+    "bakery": "une boulangerie", "cafe": "un caf\u00e9", "food-truck": "un camion de cuisine", "home-food": "une cuisine \u00e0 domicile", "catering": "un service de traiteur",
+    "barber-shop": "un salon de barbier", "beauty-studio": "un salon d'esth\u00e9tique", "tattoo-studio": "un studio de tatouage", "massage-therapy": "un cabinet de massoth\u00e9rapie",
+    "personal-training": "un petit centre d'entra\u00eenement", "cleaning": "une entreprise de m\u00e9nage", "handyman-renovation": "une entreprise de r\u00e9novation",
+    "painting": "une entreprise de peinture", "landscaping-snow": "une entreprise de paysagement et de d\u00e9neigement", "moving": "une entreprise de d\u00e9m\u00e9nagement",
+    "electrician": "une entreprise d'\u00e9lectricit\u00e9", "dog-walking": "un service de promenade de chiens", "pet-grooming": "un salon de toilettage", "home-daycare": "une garderie en milieu familial",
+    "tutoring": "un service de tutorat", "depanneur": "un d\u00e9panneur", "florist": "une boutique de fleurs", "thrift-store": "une friperie", "online-shop": "une boutique en ligne",
+    "bike-repair": "un atelier de r\u00e9paration de v\u00e9los", "photography": "un studio de photo", "freelance-studio": "un studio de cr\u00e9ation", "bookkeeping": "un bureau de tenue de livres",
+    "auto-repair": "un garage", "alterations": "un atelier de couture"}
+
+
+def script(answers):
+    """What to say at the permit counter, in French, with the meaning of each line in the page's language."""
+    a = answers or {}
+    what = TYPE_FR.get(a.get("type") or "", "un commerce")
+    where = " ".join(str(a.get("address") or "").split())[:120]
+    L = [("Bonjour! J'aimerais ouvrir %s %s." % (what, ("au " + where) if where else "dans votre arrondissement"), "Hello! I would like to open my business at this address."),
+         ("Est-ce que le zonage permet cet usage \u00e0 cette adresse?", "Does the zoning allow this use at this address?"),
+         ("Quel \u00e9tait l'usage du dernier permis d'occupation?", "What use was the last occupancy permit for?")]
+    if a.get("nearby") in ("yes", "unknown") or (O.borough(a.get("borough")) or {}).get("quota"):
+        L.append(("Y a-t-il une limite sur le nombre de commerces semblables ou une distance \u00e0 respecter?", "Is there a limit on the number of similar businesses, or a distance to keep?"))
+    if a.get("reno") in ("inside", "facade"):
+        L.append(("Est-ce qu'il me faut le permis de transformation avant le permis d'occupation?", "Do I need the renovation permit before the occupancy permit?"))
+    if a.get("sign") == "yes":
+        L.append(("Quelles sont les r\u00e8gles pour l'enseigne, et y a-t-il une r\u00e9vision architecturale (PIIA)?", "What are the rules for the sign, and is there a design review (PIIA)?"))
+    if a.get("terrace") == "yes":
+        L.append(("Est-ce que je peux installer une terrasse?", "Can I set up a terrace?"))
+    L += [("Combien co\u00fbte le permis, et combien de temps faut-il l'attendre?", "How much is the permit, and how long does it take?"),
+          ("Pourriez-vous me confirmer tout cela par courriel, s'il vous pla\u00eet?", "Could you confirm all this by email, please?")]
+    return [{"fr": x[0], "means": t(x[1])} for x in L]

@@ -1,0 +1,25 @@
+<anvil-form layout="Business_Buddy.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ndbb-page ndbb-desk">
+      <section class="ndbb-wrap ndbb-intro">
+        <h1>People who can help</h1>
+        <p class="ndbb-lead">Public and non-profit organizations that help people start a business in Montréal. We have no deal with them: you contact them yourself.</p>
+      </section>
+      <section class="ndbb-wrap"><anvil-component type="RepeatingPanel" name="help_panel" prop:item_template="Business_Buddy.Items.HelpRow" prop:role='["ndbb-helplist"]'></anvil-component></section>
+      <section class="ndbb-wrap" anvil:name="slot_part">
+        <div class="ndbb-flag"><b>Partner slot: empty.</b> Only admins see this. When you have a real accountant, insurance broker or lawyer who agreed in writing, add them in <a href="#admin/partners">Admin, Partners</a> and a request form shows here for everyone.</div>
+      </section>
+      <section class="ndbb-wrap" anvil:name="partners_part">
+        <h2>Partners</h2>
+        <p>These people agreed to answer requests from Business Buddy. Nothing goes to them until you say so.</p>
+        <anvil-component type="RepeatingPanel" name="partners_panel" prop:item_template="Business_Buddy.Items.PartnerCard" prop:role='["ndbb-partners"]'></anvil-component>
+      </section>
+      <section class="ndbb-wrap ndbb-narrow" anvil:name="back_part">
+        <h2>Take a request back</h2>
+        <p>Type the code you got. Your name, contact and message are deleted at once.</p>
+        <div class="ui-row"><anvil-component type="TextBox" name="code_box" prop:placeholder="BB-XXXXXXXX"></anvil-component>
+          <anvil-component type="Button" name="back_button" prop:text="Delete my request" prop:role='["btn"]'></anvil-component></div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

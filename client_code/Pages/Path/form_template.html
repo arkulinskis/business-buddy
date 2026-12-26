@@ -1,0 +1,72 @@
+<anvil-form layout="Business_Buddy.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ndbb-page ndbb-path">
+      <section class="ndbb-top">
+        <div class="ndbb-wrap ndbb-duo">
+          <div>
+            <h1>My permit path</h1>
+            <p class="ndbb-lead">Which permits you need, in the order you can really ask for them. The fee, the waiting time and the papers come from the official page of your borough.</p>
+            <p class="ndbb-for" anvil:name="plan_line"><i class="ic ic-rocket"></i><span>For your plan</span> <b anvil:dom-node="plan_name" data-en=""></b></p>
+            <div class="ndbb-fields">
+              <label class="ui-field" anvil:name="picker_field"><span>Launch plan</span><anvil-component type="DropDown" name="picker"></anvil-component></label>
+              <label class="ui-field" anvil:name="type_field"><span>Type of business</span><anvil-component type="DropDown" name="type_box"></anvil-component></label>
+              <label class="ui-field"><span>Borough</span><anvil-component type="DropDown" name="borough_box"></anvil-component></label>
+            </div>
+            <anvil-component type="RepeatingPanel" name="q_panel" prop:item_template="Business_Buddy.Items.Question" prop:role='["ndbb-qs"]'></anvil-component>
+          </div>
+          <div class="ndbb-stagebox">
+            <anvil-component type="Business_Buddy.Components.Shopfront" name="shop"></anvil-component>
+            <p class="ndbb-door"><b anvil:dom-node="door_word" lang="fr" data-en="">Fermé</b><span anvil:dom-node="door_text" role="status"></span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ndbb-wrap ndbb-sum">
+        <div>
+          <h2>What you can start today</h2>
+          <anvil-component type="RepeatingPanel" name="ready_list" prop:item_template="Business_Buddy.Items.ReadyLink" prop:role='["ndbb-ready"]'></anvil-component>
+          <p class="muted" anvil:name="ready_none">Nothing is left to start.</p>
+        </div>
+        <div class="ndbb-figures">
+          <p class="ndbb-fig"><b anvil:dom-node="count"></b><span class="ndbb-bar"><i anvil:dom-node="bar"></i></span></p>
+          <p class="ndbb-fig"><b anvil:dom-node="known"></b><span>in fees with an exact amount</span></p>
+          <p class="small muted" anvil:dom-node="unknown"></p>
+          <p class="small" anvil:dom-node="city_note"></p>
+        </div>
+      </section>
+
+      <section class="ndbb-wrap">
+        <div class="ndbb-headrow"><h2>Step by step</h2>
+          <div class="ui-row ndbb-noprint">
+            <anvil-component type="Button" name="print_button" prop:text="Print this path" prop:role='["btn", "ic-print"]'></anvil-component>
+            <a class="ui-btn" href="#dates"><i class="ic ic-calendar"></i>Deadlines</a>
+            <a class="ui-btn" href="#letters"><i class="ic ic-mail"></i>Letters in French</a>
+          </div></div>
+        <anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="Business_Buddy.Items.PathStep" prop:role='["ndbb-steps"]'></anvil-component>
+
+        <aside class="ndbb-same" anvil:name="next_tool">
+          <div><b>Open for guests? Take reservations on your own website.</b>
+            <p>PlanPlate is a reservation system for restaurants. It is made by the same person as Business Buddy, so this is a recommendation from its maker, not an independent review.</p>
+            <a href="https://planplate.com" target="_blank" rel="noopener">See planplate.com</a></div>
+          <button type="button" class="ui-btn ghost" anvil:on-dom:click="self.hide_planplate">Don't show this again</button>
+        </aside>
+
+        <div class="ndbb-keep ndbb-noprint" anvil:name="save_note">
+          <p>Your answers and ticks stay in this browser.</p>
+          <a class="ui-btn primary" href="#auth/signup" anvil:name="guest_save">Create a free account to keep them</a>
+          <anvil-component type="Button" name="make_plan" prop:text="Make a launch plan for this business" prop:role='["btn", "btn-primary"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="ndbb-wrap ndbb-compare">
+        <details anvil:dom-node="compare" anvil:on-dom:toggle="self.compare_toggle">
+          <summary>Compare the 19 boroughs</summary>
+          <p anvil:dom-node="cmp_text"></p>
+          <anvil-component type="RepeatingPanel" name="fees_panel" prop:item_template="Business_Buddy.Items.FeeRow" prop:role='["ndbb-fees"]'></anvil-component>
+        </details>
+        <p class="small muted">General information from official pages, not legal, tax or immigration advice. Fees change every January: open the official page before you pay. If something here is wrong, tell us with the feedback button.</p>
+        <p class="small"><a href="#sources">Every source and the day it was checked</a></p>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

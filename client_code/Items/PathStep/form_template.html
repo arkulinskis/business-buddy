@@ -1,0 +1,20 @@
+<div class="ndbb-step" anvil:dom-node="row">
+  <span class="ndbb-num" anvil:dom-node="num" aria-hidden="true"></span>
+  <div class="ndbb-stepmain">
+    <div class="ndbb-stephead">
+      <h3 anvil:dom-node="title" tabindex="-1"></h3>
+      <label class="ndbb-tick"><input type="checkbox" anvil:dom-node="check" anvil:on-dom:change="self.changed"><span>Done</span></label>
+    </div>
+    <p class="ndbb-fr" lang="fr" data-en="" anvil:dom-node="fr"></p>
+    <p class="ndbb-wait" anvil:dom-node="blocked"></p>
+    <dl class="ndbb-dl">
+      <div><dt>Fee</dt><dd anvil:dom-node="cost"></dd></div>
+      <div><dt>Waiting time</dt><dd anvil:dom-node="wait"></dd></div>
+      <div><dt>Who</dt><dd anvil:dom-node="who"></dd></div>
+    </dl>
+    <p anvil:dom-node="why"></p>
+    <ul class="ndbb-notes" anvil:dom-node="notes"></ul>
+    <div anvil:dom-node="docs_box"><b class="small">Have ready</b><ul class="ndbb-docs" anvil:dom-node="docs"></ul></div>
+    <p class="ndbb-src"><a target="_blank" rel="noopener" anvil:dom-node="link">Official page</a><span anvil:dom-node="checked"></span><a anvil:dom-node="topic" hidden="">Read more</a></p>
+  </div>
+</div>

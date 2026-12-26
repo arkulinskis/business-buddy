@@ -1,0 +1,53 @@
+<anvil-form layout="Business_Buddy.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ndbb-page ndbb-here">
+      <section class="ndbb-wrap ndbb-intro">
+        <h1>Can I open here?</h1>
+        <p class="ndbb-lead">A lease on a space where your business is not allowed is the costliest mistake. Check a space before you sign, then take the questions to the borough's permit counter.</p>
+        <div class="ndbb-spaces" role="group" aria-label="Spaces you are comparing">
+          <anvil-component type="RepeatingPanel" name="spaces_panel" prop:item_template="Business_Buddy.Items.Chip" prop:role='["tl-opts"]'></anvil-component>
+          <anvil-component type="Button" name="add_space" prop:text="Add another space" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component>
+        </div>
+      </section>
+      <section class="ndbb-wrap ndbb-duo ndbb-duo-top">
+        <div class="ndbb-form">
+          <div class="ndbb-fields">
+            <label class="ui-field"><span>Type of business</span><anvil-component type="DropDown" name="type_box"></anvil-component></label>
+            <label class="ui-field"><span>Borough</span><anvil-component type="DropDown" name="borough_box"></anvil-component></label>
+            <label class="ui-field wide"><span>Address of the space</span><anvil-component type="TextBox" name="address" prop:placeholder="1234 rue Wellington"></anvil-component></label>
+          </div>
+          <anvil-component type="RepeatingPanel" name="q_panel" prop:item_template="Business_Buddy.Items.Question" prop:role='["ndbb-qs"]'></anvil-component>
+          <anvil-component type="Label" name="progress" prop:role='["fine-print"]'></anvil-component>
+          <p class="small muted">Your answers stay in this browser.</p>
+        </div>
+        <div class="ndbb-answer">
+          <div class="ls-verdict" anvil:dom-node="verdict" role="status">
+            <span class="ls-dot" aria-hidden="true"></span>
+            <div><p class="ndbb-verdict" anvil:dom-node="headline"></p><p anvil:dom-node="summary"></p></div>
+          </div>
+          <p class="ls-printed-address" anvil:dom-node="print_address" data-en=""></p>
+          <div anvil:name="facts_part">
+            <h2 anvil:dom-node="facts_title" data-en=""></h2>
+            <anvil-component type="RepeatingPanel" name="facts_panel" prop:item_template="Business_Buddy.Items.FactRow" prop:role='["ndbb-facts"]'></anvil-component>
+          </div>
+          <h2>Ask the borough</h2>
+          <anvil-component type="RepeatingPanel" name="ask_panel" prop:item_template="Business_Buddy.Items.LeaseItem"></anvil-component>
+          <p class="muted" anvil:name="ask_none">Answer the questions: what to ask the permit counter appears here.</p>
+          <h2>What to say, in French</h2>
+          <anvil-component type="RepeatingPanel" name="say_panel" prop:item_template="Business_Buddy.Items.SayRow" prop:role='["ndbb-say"]'></anvil-component>
+          <p class="small muted">Ask for the answer by email. A letter with the same questions is ready in <a href="#letters/zonage">Letters in French</a>.</p>
+          <h2>Put in the lease</h2>
+          <anvil-component type="RepeatingPanel" name="lease_panel" prop:item_template="Business_Buddy.Items.LeaseItem"></anvil-component>
+          <h2>Permits, in order</h2>
+          <anvil-component type="RepeatingPanel" name="order_panel" prop:item_template="Business_Buddy.Items.LeaseItem" prop:role='["ls-order"]'></anvil-component>
+          <div class="ui-row ls-actions">
+            <anvil-component type="Button" name="print_button" prop:text="Print for the permit counter" prop:role='["btn", "btn-primary", "ic-print"]'></anvil-component>
+            <a class="ui-btn" href="#path"><i class="ic ic-stamp"></i>My permit path</a>
+            <anvil-component type="Button" name="reset_button" prop:text="Start this space over" prop:role='["btn", "btn-ghost", "ic-refresh"]'></anvil-component>
+          </div>
+          <p class="small muted">General information from official pages, not legal advice. Only the borough can say yes. Have a lawyer or notary read the lease before you sign.</p>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

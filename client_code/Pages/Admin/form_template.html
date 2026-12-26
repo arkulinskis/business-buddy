@@ -6,6 +6,8 @@
         <a href="#admin/overview" anvil:name="tab_overview"><i class="ic ic-grid"></i>Overview</a>
         <a href="#admin/content" anvil:name="tab_content"><i class="ic ic-book"></i>Content</a>
         <a href="#admin/feedback" anvil:name="tab_feedback"><i class="ic ic-inbox"></i>Feedback</a>
+        <a href="#admin/partners" anvil:name="tab_partners"><i class="ic ic-mail"></i>Partners</a>
+        <a href="#admin/stories" anvil:name="tab_stories"><i class="ic ic-store"></i>Stories</a>
         <a href="#admin/users" anvil:name="tab_users"><i class="ic ic-users"></i>Users</a>
         <a href="#admin/demo" anvil:name="tab_demo"><i class="ic ic-database"></i>Demo data</a>
       </nav>
@@ -19,6 +21,11 @@
           <a class="ui-card ui-stat ad-stat" href="#admin/content"><anvil-component type="Label" name="s_votes" prop:role='["stat-num"]'></anvil-component><span>helpful votes</span></a>
         </div>
         <anvil-component type="Label" name="demo_line" prop:role='["fine-print", "ad-demo-line"]'></anvil-component>
+        <div class="ui-row"><anvil-component type="Button" name="sales_button" prop:text="Lifetime sales ($19)" prop:role='["btn"]'></anvil-component>
+          <a class="ui-btn" href="#sources"><i class="ic ic-check"></i>Source check dates</a></div>
+        <h2 class="ndbb-adh">Oldest checks first</h2>
+        <p class="muted">Open the page, compare it, then confirm it on Source check dates. A date only moves that way.</p>
+        <ul class="ndbb-notes" anvil:dom-node="oldest"></ul>
       </div>
 
       <div anvil:name="content_part">
@@ -42,6 +49,24 @@
           <h2>No messages here</h2>
           <p>New feedback goes to Prepsto (prepsto.com). Older messages and requests from the app show up here.</p>
         </div>
+      </div>
+
+      <div class="ndbb-admin" anvil:name="partners_part">
+        <p>Nobody has a partner deal yet, so visitors see nothing about partners. Add only real people who agreed in writing. The app emails nobody: you pass a request on yourself.</p>
+        <p class="ui-note" anvil:name="partners_setup">The tables are not there yet: accept the schema change in the Anvil editor first.</p>
+        <h2>Add a partner</h2>
+        <anvil-component type="RepeatingPanel" name="new_partner" prop:item_template="Business_Buddy.Items.AdminPartner"></anvil-component>
+        <h2 anvil:name="partners_h">Partners</h2>
+        <anvil-component type="RepeatingPanel" name="partners_panel" prop:item_template="Business_Buddy.Items.AdminPartner"></anvil-component>
+        <h2>Requests</h2>
+        <p class="muted" anvil:name="no_requests">No request yet.</p>
+        <anvil-component type="RepeatingPanel" name="requests_panel" prop:item_template="Business_Buddy.Items.AdminRequest"></anvil-component>
+      </div>
+
+      <div class="ndbb-admin" anvil:name="stories_part">
+        <p>Publish a story only when you believe it is a real owner writing about their own shop. The permission they gave is shown with it.</p>
+        <p class="muted" anvil:name="no_stories">No story sent yet.</p>
+        <anvil-component type="RepeatingPanel" name="stories_panel" prop:item_template="Business_Buddy.Items.StoryCard" prop:role='["ndbb-storylist"]'></anvil-component>
       </div>
 
       <div anvil:name="users_part">

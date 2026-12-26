@@ -1,0 +1,37 @@
+<anvil-form layout="Business_Buddy.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ndbb-page ndbb-letters">
+      <section class="ndbb-wrap ndbb-intro">
+        <h1>Letters in French</h1>
+        <p class="ndbb-lead">Pick a letter, fill in the blanks, copy it into an email or print it. What you type stays on this page and is gone when you close it.</p>
+      </section>
+      <section class="ndbb-wrap ndbb-letterbox">
+        <div class="ndbb-noprint">
+          <anvil-component type="RepeatingPanel" name="list_panel" prop:item_template="Business_Buddy.Items.LetterPick" prop:role='["ndbb-letterlist"]'></anvil-component>
+        </div>
+        <div class="ndbb-noprint">
+          <h2 anvil:dom-node="title"></h2>
+          <p class="muted" anvil:dom-node="when"></p>
+          <div anvil:name="locked_part">
+            <p>This letter is part of lifetime access. The letters to the city, to MAPAQ and the permit clause for the landlord are free.</p>
+            <anvil-component type="Button" name="unlock_button" prop:text="See lifetime access" prop:role='["btn", "btn-primary"]'></anvil-component>
+          </div>
+          <div anvil:name="open_part">
+            <h3>What it says</h3>
+            <ol class="ndbb-says" anvil:dom-node="says"></ol>
+            <h3>Fill in the blanks</h3>
+            <anvil-component type="RepeatingPanel" name="fields_panel" prop:item_template="Business_Buddy.Items.FieldRow" prop:role='["ndbb-fields"]'></anvil-component>
+          </div>
+        </div>
+        <div anvil:name="paper_part">
+          <div class="ndbb-paper" lang="fr" data-en="" anvil:dom-node="paper"></div>
+          <div class="ui-row ndbb-noprint ndbb-paperbtns">
+            <anvil-component type="Button" name="copy_button" prop:text="Copy the letter" prop:role='["btn", "btn-primary", "ic-copy"]'></anvil-component>
+            <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "ic-print"]'></anvil-component>
+          </div>
+          <p class="small muted ndbb-noprint">A general model, not legal advice. Read it once more before you send it.</p>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

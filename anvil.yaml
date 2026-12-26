@@ -115,6 +115,63 @@ db_schema:
     indexes: []
     server: full
     title: Feedback
+  lifetime_purchases:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 220
+      name: email
+      type: string
+    - admin_ui:
+        order: 2
+        width: 110
+      name: status
+      type: string
+    - admin_ui:
+        order: 3
+        width: 90
+      name: amount
+      type: number
+    - admin_ui:
+        order: 4
+        width: 70
+      name: currency
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: session
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: payment_intent
+      type: string
+    - admin_ui:
+        order: 7
+        width: 180
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 8
+        width: 180
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 9
+        width: 220
+      name: note
+      type: string
+    indexes: []
+    server: full
+    title: Lifetime purchases
   page_stats:
     client: none
     columns:
@@ -141,6 +198,125 @@ db_schema:
     indexes: []
     server: full
     title: Page stats
+  partner_requests:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: code
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: partner
+      target: partners
+      type: link_single
+    - admin_ui:
+        order: 3
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: contact
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: need
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: borough
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: message
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: consent_text
+      type: string
+    - admin_ui:
+        order: 9
+        width: 200
+      name: consent_at
+      type: datetime
+    - admin_ui:
+        order: 10
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 11
+        width: 200
+      name: passed_at
+      type: datetime
+    - admin_ui:
+        order: 12
+        width: 200
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Partner requests
+  partners:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      name: kind
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: about
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: url
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: languages
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: active
+      type: bool
+    - admin_ui:
+        order: 6
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 7
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Partners
   plan_shares:
     client: none
     columns:
@@ -258,6 +434,11 @@ db_schema:
         width: 200
       name: is_demo
       type: bool
+    - admin_ui:
+        order: 12
+        width: 200
+      name: facts
+      type: simpleObject
     indexes: []
     server: full
     title: Plans
@@ -293,6 +474,125 @@ db_schema:
     indexes: []
     server: full
     title: Saved
+  source_checks:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: key
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      name: checked
+      type: date
+    - admin_ui:
+        order: 2
+        width: 200
+      name: note
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: by
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 4
+        width: 200
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Source checks
+  stories:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: owner
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: shown_name
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: business
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: guide
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: borough
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: months
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: delay
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: cost
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: advice
+      type: string
+    - admin_ui:
+        order: 9
+        width: 200
+      name: url
+      type: string
+    - admin_ui:
+        order: 10
+        width: 200
+      name: permission_text
+      type: string
+    - admin_ui:
+        order: 11
+        width: 200
+      name: permission_at
+      type: datetime
+    - admin_ui:
+        order: 12
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 13
+        width: 200
+      name: reason
+      type: string
+    - admin_ui:
+        order: 14
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 15
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Shop opening stories
   users:
     client: none
     columns:
@@ -427,6 +727,10 @@ metadata:
 name: Business Buddy
 native_deps:
   head_html: |
+    <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
+    <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
+    <script defer src="_/theme/bb-shop.js?v=46573a7359"></script>
+    <script src="_/theme/bb-i18n.js?v=c5b1c5e7ad" data-fr="_/theme/bb-fr.js?v=179b914fa9" data-es="_/theme/bb-es.js?v=179b914fa9"></script>
     <script src="_/theme/legal-kit.js?v=90e96c70d4"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/businessbuddy.json and run seo.py, not here) -->
     <link rel="canonical" href="https://businessbuddy.yourupskill.com/">
@@ -487,6 +791,7 @@ native_deps:
     <link rel="stylesheet" href="_/theme/app.css?v=cb605cb324">
     <script src="_/theme/app-kit.js?v=48958e0e98"></script>
     <script src="_/theme/bb.js?v=be1f2cfad6"></script>
+    <link rel="stylesheet" href="_/theme/bb-nd.css?v=889e09acc4">
 package_name: Business_Buddy
 runtime_options:
   client_version: '3'
