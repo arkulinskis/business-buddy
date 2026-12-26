@@ -45,6 +45,19 @@
         </nav>
 
         <div anvil:name="checklist_part">
+          <section class="ndbb-planshop">
+            <anvil-component type="Business_Buddy.Components.Shopfront" name="shop"></anvil-component>
+            <div>
+              <p class="ndbb-door"><b anvil:dom-node="door_word" lang="fr">Fermé</b><span anvil:dom-node="door_text" role="status"></span></p>
+              <nav class="ndbb-toolnav two" aria-label="For this plan">
+                <a anvil:dom-node="l_path"><b>Permit path</b><span>Fees, order and papers for your borough</span></a>
+                <a anvil:dom-node="l_dates"><b>Deadlines</b><span>Tax and permit dates, for your calendar</span></a>
+                <a anvil:dom-node="l_cash"><b>Cash plan</b><span>Your first twelve months</span></a>
+                <a href="#here"><b>Can I open here?</b><span>Before you sign the lease</span></a>
+              </nav>
+            </div>
+          </section>
+          <p class="ndbb-flag" anvil:name="story_line">Your doors are open? <a href="#stories/new">Tell your opening story</a>: what took longest helps the next owner.</p>
           <anvil-component type="RepeatingPanel" name="phases_panel" prop:item_template="Business_Buddy.Items.PlanPhase"></anvil-component>
           <p class="small muted pl-private"><i class="ic ic-info"></i> Your plan is private: only you can see it.</p>
         </div>

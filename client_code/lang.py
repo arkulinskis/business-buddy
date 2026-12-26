@@ -16,7 +16,7 @@ MONTHS = {
 }
 NAMES = {"en": "English", "fr": "Français", "es": "Español"}
 _CORE = ["landing", "auth", "path", "here", "letters", "dates", "home", "sources", "desk"]
-FULL = {"fr": _CORE + ["cash", "poster", "plan", "shared", "stories"], "es": _CORE}
+FULL = {"fr": _CORE + ["cash", "poster", "stories"], "es": _CORE}
 _s: dict = {"chosen": "en", "page": "en", "dict": {}}
 
 

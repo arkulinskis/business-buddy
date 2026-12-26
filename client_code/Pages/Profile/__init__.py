@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import ProfileTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 
 class Profile(ProfileTemplate):
@@ -50,6 +50,9 @@ class Profile(ProfileTemplate):
     def reset_button_click(self, **event_args):
         r = auth.reset(state.me()["email"])
         state.toast(r["message"], "ok")
+
+    def lifetime_click(self, event):
+        lifetime.offer()
 
     def feedback_click(self, event):
         state.feedback()

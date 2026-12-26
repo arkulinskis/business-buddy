@@ -5,7 +5,7 @@ import anvil.js
 from anvil.js import window
 
 from ._anvil_designer import ShellTemplate
-from ... import auth, router, state
+from ... import auth, lang, lifetime, router, state
 
 THEMES = ["auto", "light", "dark"]
 
@@ -23,6 +23,8 @@ class Shell(ShellTemplate):
         self.copyright_label.text = "© %d Business Buddy" % datetime.date.today().year
         self._outside = anvil.js.report_exceptions(self._close_menu_outside)
         self._keys = anvil.js.report_exceptions(self._key)
+        self.stories_link.visible = False   # shown only once a real story is published
+        self._community = False
         self.refresh("")
 
     def refresh(self, page):
@@ -47,6 +49,24 @@ class Shell(ShellTemplate):
             self.menu_email.text = me.get("email") or ""
             self.admin_link.visible = bool(me.get("is_admin"))
         self._show_theme()
+        self.dom_nodes["lang_pick"].value = lang.chosen()
+        bar = self.dom_nodes["langbar"]
+        english = bool(page) and lang.chosen() != "en" and not lang.for_page(page)
+        bar.hidden = not english
+        bar.textContent = lang.shell("This page is only in English for now.") if english else ""
+        self.dom_nodes["main"].setAttribute("lang", "en" if english else lang.chosen())
+        if page:
+            self.lifetime_link.visible = bool(me) and lifetime.gate_on()
+            if not self._community:
+                self._community = True
+                self.stories_link.visible = bool((state.call_quiet("community") or {}).get("stories"))
+
+    def lang_change(self, event):
+        window.BBL.set(self.dom_nodes["lang_pick"].value)
+
+    def lifetime_click(self, event):
+        self.menu.visible = False
+        lifetime.offer()
 
     # ---- account menu
     @handle("avatar_button", "click")
@@ -86,5 +106,5 @@ class Shell(ShellTemplate):
 
     def sign_out_click(self, event):
         auth.sign_out()
-        state.toast("Signed out. See you soon!")
+        state.toast(lang.shell("Signed out. See you soon!"))
         router.go("landing")

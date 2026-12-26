@@ -2,7 +2,7 @@ from anvil import *
 from anvil.js import window
 
 from ._anvil_designer import PlanTemplate
-from ... import bb, router, state
+from ... import bb, lifetime, mine, router, state
 
 TABS = ["checklist", "budget", "details"]
 
@@ -84,8 +84,12 @@ class Plan(PlanTemplate):
             state.toast("Give your business a working name.", "error")
             return
         costs = bb.starter_costs(slug) if self.new_costs.checked else []
-        r = state.call("create_plan", slug, title, self.new_area.selected_value or "", self.new_date.text or None, costs)
-        if r:
+        r = state.call_quiet("create_plan", slug, title, self.new_area.selected_value or "", self.new_date.text or None, costs)
+        if isinstance(r, dict) and r.get("locked"):   # one plan is free; accounts from before the sale keep everything
+            lifetime.offer("More than one launch plan")
+        elif not r or r.get("ok") is False:
+            state.toast((r or {}).get("error") or "That didn't work. Check your connection and try again.", "error")
+        else:
             state.toast("Your plan is ready. Let's go!", "ok")
             router.go("plan", r["plan"]["id"])
 
@@ -117,6 +121,9 @@ class Plan(PlanTemplate):
             n["date"].textContent = ("Opening in " + state.plural(days, "day")) if days >= 0 else ("Opened " + state.plural(-days, "day") + " ago")
         n["hiring_badge"].style.display = "" if p.get("hiring") else "none"
         self.refresh_head()
+        for part in ("path", "dates", "cash"):
+            n["l_path" if part == "path" else "l_dates" if part == "dates" else "l_cash"].setAttribute("href", router.href(part, self.plan_id))
+        self.story_line.visible = days is not None and days < 0
         if self.tab == "checklist":
             self.phases_panel.items = [{"ph": ph, "n": i + 1, "host": self} for i, ph in enumerate(bb.phases(p["guide"], p.get("hiring")))]
         elif self.tab == "budget":
@@ -143,7 +150,17 @@ class Plan(PlanTemplate):
         n["ring"].setAttribute("aria-label", "%d%% done" % pr["pct"])
         n["pct"].textContent = "%d%%" % pr["pct"]
         n["count"].textContent = "%d / %d steps" % (pr["done"], pr["total"])
+        if self.tab == "checklist":
+            d = mine.shopfront(self.plan)
+            self.shop.set(d["shop"])
+            n["door_word"].textContent = "Ouvert" if d["open"] else "Ferm\u00e9"
+            n["door_word"].classList.toggle("is-open", d["open"])
+            n["door_text"].textContent = "Every paper you need before opening is ticked." if d["open"] else "Still needed to open the door: %s." % ", ".join(d["missing"])
         return pr
+
+    @handle("shop", "x_part")
+    def shop_x_part(self, part, **event_args):
+        router.go("path", self.plan_id)
 
     # ---- checklist (called by Items/PlanPhase and Items/Task)
     def done_ids(self):

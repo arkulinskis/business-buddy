@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import CatTileTemplate
-from ... import router, state
+from ... import lang, router
 
 
 class CatTile(CatTileTemplate):
@@ -14,5 +14,5 @@ class CatTile(CatTileTemplate):
         n["link"].setAttribute("href", router.href("library", c["id"]))
         n["link"].classList.add("bb-cat-" + c["id"])
         n["icon"].classList.add("ic-" + c["icon"])
-        n["name"].textContent = c["name"]
-        n["count"].textContent = state.plural(c["n"], "guide")
+        n["name"].textContent = lang.t(c["name"])
+        n["count"].textContent = lang.t("%d guides") % c["n"]

@@ -5,7 +5,9 @@ otherwise in this browser only.
     s.done() / s.tick(step_id, on)    the ticks: the plan's own checklist, or this browser's for a visitor
     mine.plans()                      the member's plans for a picker ([] for visitors)
 Until the database has the new column, answers for a plan stay in this browser too (nothing is lost, nothing breaks)."""
-from . import bb, router, state
+import datetime
+
+from . import bb, deadlines, path_rules, router, state
 
 
 def plans():
@@ -78,3 +80,32 @@ def plan_picker(box, page, sheet):
 
 def picked(box, page):
     router.go(page, box.selected_value)
+
+
+def path_of(plan):
+    """The permit path of a plan: its saved answers, or what the plan itself says."""
+    f = dict((plan.get("facts") or {}).get("path") or {})
+    f["type"] = plan["guide"]
+    f.setdefault("borough", plan.get("area") or "")
+    f.setdefault("hire", bool(plan.get("hiring")))
+    g = bb.guide(f["type"])
+    return path_rules.build(f, (g or {}).get("permits") or [], datetime.date.today().isoformat(), bb.DATA["permits"])
+
+
+def shopfront(plan, res=None):
+    """What Components/Shopfront shows for a plan: {"shop": its state, "open", "missing": titles, "res": the path}."""
+    res = res or path_of(plan)
+    d, f = path_rules.door(res["steps"], plan.get("done") or []), res["facts"]
+    return {"open": d["open"], "missing": d["missing"], "res": res,
+            "shop": {"type": f["type"], "sign": bool(d["sign"] and f["sign"]), "permit": d["permit"], "food": d["food"], "wantsFood": f["type"] in path_rules.FOOD,
+                     "lights": d["lights"], "terrace": d["terrace"], "open": d["open"]}}
+
+
+def dates_of(plan, kept=None):
+    """The deadline answers of a plan: what was filled in on #dates, completed from the plan and its permit path."""
+    facts = plan.get("facts") or {}
+    path, f = facts.get("path") or {}, dict(kept if kept is not None else facts.get("dates") or {})
+    f.setdefault("start", plan.get("target_date") or "")
+    f.setdefault("name", path.get("name") or "other")
+    f.setdefault("hire", bool(plan.get("hiring") or path.get("hire")))
+    return deadlines.clean(f)

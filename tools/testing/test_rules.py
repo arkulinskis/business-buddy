@@ -69,6 +69,7 @@ def dates():
     assert inc["t22026"] == "2027-02-28" and inc["dma2026"] == "2027-02-28" and inc["t2pay2027"] == "2027-10-31" and inc["gst2027"] == "2027-11-30", inc
     q = [i["date"] for i in D.build({"start": "2026-10-01", "gst": "quarterly"}, "2026-12-26") if i["key"].startswith("gst")]
     assert q[:4] == ["2027-01-31", "2027-04-30", "2027-07-31", "2027-10-31"], q
+    assert not [i for i in D.build({"start": "2027-04-25", "hire": True}, "2026-12-26") if i["key"].startswith(("slips", "wages")) and i["date"] < "2028"]
     assert D.build({}, "2026-12-26") == [] and len(D.missing({})) == 3
     cal = D.ics(D.build(f, "2026-12-26"), "Caf\u00e9; test, 1", "20261226T120000Z", lambda s: O.link(s))
     assert cal.startswith("BEGIN:VCALENDAR\r\n") and cal.endswith("END:VCALENDAR\r\n") and "Caf\u00e9\\; test\\, 1" in cal

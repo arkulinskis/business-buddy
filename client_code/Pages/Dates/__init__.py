@@ -20,13 +20,7 @@ class Dates(DatesTemplate):
         super().__init__(**properties)
         self.sheet = mine.Sheet("dates", args[0] if args else mine.newest_id())
         plan = self.sheet.plan
-        f = dict(self.sheet.data)
-        if plan:
-            path = (plan.get("facts") or {}).get("path") or {}
-            f.setdefault("start", plan.get("target_date") or "")
-            f.setdefault("name", path.get("name") or "other")
-            f.setdefault("hire", bool(plan.get("hiring") or path.get("hire")))
-        self.f = deadlines.clean(f)
+        self.f = mine.dates_of(plan, self.sheet.data) if plan else deadlines.clean(self.sheet.data)
         self.plan_line.visible = bool(plan)
         self.dom_nodes["plan_name"].textContent = plan["title"] if plan else ""
         self.picker_field.visible = mine.plan_picker(self.picker, "dates", self.sheet)

@@ -118,8 +118,9 @@ def build(facts, today):
         first = parse(f["hire_start"])
         if first:
             add(first + dt.timedelta(days=60), "cnesst", "Last day to register with the CNESST", t("60 days after your first worker's first day. You can do it up to 30 days before that day."), "cnesst")
+        since = first or start   # no wages before the business itself starts
         for y in years:
-            if first is None or y > first.year:
+            if since and y > since.year:
                 add(dt.date(y, 3, 14), "wages%d" % y, "Send the statement of wages to the CNESST", t("Before March 15 each year, even if you paid no wages."), "cnsal")
                 add(month_end(y, 2), "slips%d" % y, "Give the RL-1 and T4 slips to your workers and file them", t("The last day of February, for the wages of %d.") % (y - 1), "rl1")
     # ---- dates printed on the person's own papers

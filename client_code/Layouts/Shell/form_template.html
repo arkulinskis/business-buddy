@@ -13,6 +13,7 @@ layout_metadata:
         <anvil-component type="RepeatingPanel" name="nav_panel" prop:item_template="Business_Buddy.Items.NavLink" prop:role='["contents"]'></anvil-component>
       </nav>
       <div class="ui-header-right">
+        <select class="ndbb-lang" data-en="" aria-label="Language, langue, idioma" anvil:dom-node="lang_pick" anvil:on-dom:change="self.lang_change"><option value="en" title="English">EN</option><option value="fr" title="Français">FR</option><option value="es" title="Español">ES</option></select>
         <div class="ui-row" anvil:name="guest_actions">
           <a class="ui-btn ghost" href="#auth">Sign in</a>
           <a class="ui-btn primary" href="#auth/signup">Get started</a>
@@ -25,6 +26,7 @@ layout_metadata:
               <anvil-component type="Label" name="menu_email" prop:role='["menu-email"]'></anvil-component>
             </div>
             <a href="#profile"><i class="ic ic-user"></i>Your profile</a>
+            <button type="button" anvil:name="lifetime_link" anvil:on-dom:click="self.lifetime_click"><i class="ic ic-star"></i>Lifetime access</button>
             <a href="#admin" anvil:name="admin_link"><i class="ic ic-shield"></i>Admin</a>
             <div class="ui-menu-block"><span class="small muted">Appearance</span>
               <div class="ui-seg" role="group" aria-label="Appearance">
@@ -42,7 +44,8 @@ layout_metadata:
     </div>
   </header>
 
-  <main class="ui-main">
+  <main class="ui-main" anvil:dom-node="main">
+    <div class="ndbb-langbar" role="note" anvil:dom-node="langbar" hidden=""></div>
     <anvil-slot name="content"></anvil-slot>
   </main>
 
@@ -58,6 +61,9 @@ layout_metadata:
         <a href="#basics">Basics</a>
         <a href="#glossary">Glossary</a>
         <a href="#tools">Tools</a>
+        <a href="#sources">Sources and check dates</a>
+        <a href="#desk">People who can help</a>
+        <a href="#stories" anvil:name="stories_link">Shop opening stories</a>
         <a href="/about">About</a>
         <a href="https://prepsto.com/#f/zgumsku" target="_blank" rel="noopener" data-prepsto-open>Submit feedback</a>
         <button type="button" data-lk-open="overview">Privacy &amp; Terms</button>

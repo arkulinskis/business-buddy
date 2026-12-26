@@ -20,6 +20,9 @@ MAYBE = ("bakery", "catering", "food-truck")   # may count as one, depending on 
 LICENCES = ("rbq", "cmeq", "cmmtq", "dogwalker", "daycare", "tobacco")   # no work before these arrive
 DEFAULTS = {"type": "cafe", "borough": "", "place": "premises", "name": "other", "sales": "low", "renovate": False,
             "sign": True, "alcohol": False, "terrace": False, "hire": False, "prep": "general"}
+# where this kind of business usually works, until the person says otherwise
+PLACE = {"home-food": "home", "home-daycare": "home", "online-shop": "home", "freelance-studio": "home", "bookkeeping": "home", "tutoring": "home", "alterations": "home",
+         "cleaning": "away", "dog-walking": "away", "handyman-renovation": "away", "painting": "away", "landscaping-snow": "away", "moving": "away", "electrician": "away", "photography": "away"}
 TRADES = {"rbq": "reno.rbq", "cmeq": "elec.cmeq", "cmmtq": "path.cmmtq", "dogwalker": "dog.permit", "animals15": "path.animals15",
           "daycare": "daycare.bc", "tobacco": "dep.tobacco", "itinerant": "path.itinerant", "heavyVehicle": "move.truck",
           "drone": "path.drone", "autoDecree": "auto.decree"}
@@ -40,6 +43,8 @@ def clean(facts, home_ok=True):
                        ("sales", ("low", "high", "unsure")), ("prep", ("general", "hold", "buffet"))):
         if f[k] not in allowed:
             f[k] = DEFAULTS[k]
+    if not (facts or {}).get("place"):
+        f["place"] = PLACE.get(f["type"], "premises")
     if f["place"] != "premises":
         f["terrace"] = False
     if f["place"] == "away":

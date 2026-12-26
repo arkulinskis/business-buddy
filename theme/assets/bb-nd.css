@@ -58,7 +58,7 @@
 .ndbb-same p { max-width: 70ch; margin: 6px 0; } .ndbb-keep p { margin: 0; }
 .ndbb-compare summary { cursor: pointer; font: 600 1.2rem/1.4 var(--font-display); padding: 14px 0; }
 .ndbb-fee { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 96px; gap: 16px; align-items: center; padding: 7px 8px; }
-.ndbb-fee b { text-align: right; font-variant-numeric: tabular-nums; } .ndbb-fee.on { background: var(--c-brand-soft); }
+.ndbb-fee b { text-align: right; font-variant-numeric: tabular-nums; } .ndbb-fee.is-on { background: var(--c-brand-soft); }
 .ndbb-feebar { height: 12px; } .ndbb-feebar i { display: block; height: 100%; background: var(--c-brand); border-radius: 0 3px 3px 0; }
 /* lease check */
 .ndbb-spaces, .ndbb-versions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
@@ -122,6 +122,47 @@
   .ndbb-stephead { flex-direction: column; gap: 6px; } .ndbb-fee { grid-template-columns: minmax(0, 1fr) 90px; } .ndbb-feebar { grid-column: 1 / -1; grid-row: 2; }
   .ndbb-srcrow { grid-template-columns: 1fr; } .ndbb-paper { padding: 26px 20px; } .ndbb-num1 { grid-template-columns: minmax(0, 1fr) 120px; } .ndbb-chart .slow { display: none; }
 }
+/* RepeatingPanel roles: the rows sit in an inner div */
+.anvil-role-ndbb-fields > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin: 6px 0 16px; }
+.anvil-role-ndbb-fields .ui-field { margin: 0; } .ndbb-letterbox .anvil-role-ndbb-fields > div { grid-template-columns: 1fr; }
+.anvil-role-ndbb-helplist > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.anvil-role-ndbb-qs > div { display: grid; gap: 14px; }
+/* landing, home, plan, tools */
+.ndbb-hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); max-width: 14ch; text-wrap: balance; }
+.ndbb-hero .ndbb-shop { height: 470px; }
+.ndbb-cta { gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.ndbb-try { border-top: 1px solid var(--c-line-strong, var(--c-line)); padding-top: 18px; margin-top: 26px; } .ndbb-try .ui-field { max-width: 320px; } .ndbb-try p { margin: 14px 0 8px; }
+.ndbb-sec { padding: 56px 0 0; } .ndbb-land h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 400; margin-top: 0; text-wrap: balance; }
+.ndbb-feesec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 60px; align-items: start; }
+.ndbb-feesec .ndbb-fee { padding: 4px 0; font-size: .95rem; } .ndbb-big { font: 600 1.35rem/1.35 var(--font-display); margin: 24px 0 4px; }
+.ndbb-band { background: var(--c-surface-2); margin-top: 60px; padding: 46px 0 50px; }
+.ndbb-toolnav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; } .ndbb-toolnav.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ndbb-toolnav a { display: block; padding: 16px 0; border-top: 1px solid var(--c-line-strong, var(--c-line)); text-decoration: none; color: var(--c-ink) !important; }
+.ndbb-toolnav b { display: block; font-size: 1.08rem; color: var(--c-brand); margin-bottom: 3px; } .ndbb-toolnav span { color: var(--c-muted); } .ndbb-toolnav a:hover b { text-decoration: underline; }
+.ndbb-cats .anvil-role-lp-cats > div { gap: 0 36px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ndbb-cats a.lp-cat { border: 0; border-top: 1px solid var(--c-line); border-radius: 0; background: none; box-shadow: none; display: grid; grid-template-columns: auto 1fr; gap: 0 14px; padding: 16px 0; align-items: center; } .ndbb-cats .bb-tile { grid-row: span 2; }
+.ndbb-cats a.lp-cat:hover b { text-decoration: underline; }
+.ndbb-mtl dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 60px; margin: 18px 0 0; } .ndbb-mtl dt { font-weight: 600; font-size: 1.08rem; } .ndbb-mtl dd { margin: 4px 0 0; color: var(--c-muted); }
+.ndbb-faqs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; } .ndbb-faqs details { border-bottom: 1px solid var(--c-line); } .ndbb-faqs summary { cursor: pointer; font-weight: 600; padding: 15px 0; } .ndbb-faqs details p { margin: 0 0 16px; color: var(--c-muted); max-width: 68ch; }
+.ndbb-homegrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 52px; align-items: start; }
+.ndbb-home .hm-plan { border: 0; border-top: 1px solid var(--c-line); border-radius: 0; background: none; box-shadow: none; padding: 20px 0; }
+.ndbb-home .ndbb-date { grid-template-columns: 1fr; gap: 4px; } .ndbb-homegrid .hm-another { margin-top: 10px; }
+.ndbb-planshop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; margin: 14px 0 26px; } .ndbb-planshop .ndbb-shop { height: 340px; } .ndbb-planshop .ndbb-toolnav { margin-top: 16px; }
+@media (max-width: 860px) {
+  .ndbb-feesec, .ndbb-faqs, .ndbb-homegrid, .ndbb-planshop, .ndbb-mtl dl { grid-template-columns: minmax(0, 1fr); gap: 22px; } .ndbb-toolnav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ndbb-hero .ndbb-stagebox { grid-row: auto; } .ndbb-hero .ndbb-shop { height: 330px; } .ndbb-cats .anvil-role-lp-cats > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } .anvil-role-ndbb-helplist > div { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .ndbb-toolnav, .ndbb-toolnav.two, .anvil-role-ndbb-fields > div { grid-template-columns: minmax(0, 1fr); } .ndbb-cta .ui-btn { flex: 1 1 100%; } .ndbb-lang { max-width: 92px; } }
+.ui .ndbb-lang { width: auto; min-height: 40px; height: 40px; padding: 0 22px 0 8px; font-size: .9rem; }
+.ndbb-langs { display: flex; gap: 6px 20px; flex-wrap: wrap; margin: 0; }
+.ndbb-langs button { font: 600 1rem/1.4 var(--font-body); color: var(--c-brand); background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+html[lang=en] .ndbb-langs [data-set=en], html[lang=fr] .ndbb-langs [data-set=fr], html[lang=es] .ndbb-langs [data-set=es] { display: none; }
+.ndbb-page .ndbb-big { margin: 24px 0 4px; }
+@media (max-width: 860px) {
+  .ndbb-hero .ndbb-duo > div:first-child { display: contents; } .ndbb-hero .ndbb-duo { gap: 14px; } .ndbb-hero h1 { order: -2; margin: 0; max-width: none; }
+  .ndbb-hero .ndbb-stagebox { order: -1; } .ndbb-hero .ndbb-shop { height: 280px; } .ndbb-hero.ndbb-top { padding-top: 22px; }
+}
+@media print { .ndbb-planshop { display: none; } }
 @media print {
   .ndbb-noprint, .ndbb-langbar, .ndbb-stagebox .ndbb-shop-host, .ndbb-compare details, .ndbb-same, .ndbb-here .ndbb-spaces, .ndbb-dates .ndbb-form, .ndbb-path .ndbb-qs { display: none !important; }
   .ndbb-duo, .ndbb-letterbox, .ndbb-sum { display: block; } .ndbb-step, .ndbb-date, .ndbb-factrow { break-inside: avoid; } .ndbb-page { padding: 0; }
