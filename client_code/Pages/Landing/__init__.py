@@ -43,7 +43,7 @@ class Landing(LandingTemplate):
         self.guides_english.visible = lang.code() != "en"
         free = t("Yes. The guides, the permit path, the lease check, the deadlines, the letters to the city and one launch plan are free.")
         if lifetime.gate_on():
-            free += " " + t("All the letters, more plans and more versions of the cash plan cost $%d once, with no subscription.") % (lifetime.status().get("price") or 19)
+            free += " " + t("All the letters, more plans and more versions of the cash plan cost US$%d once, with no subscription.") % (lifetime.status().get("price") or 19)
         self.dom_nodes["free_answer"].textContent = free
         self.dom_nodes["yt_cover"].addEventListener("click", self._play)
         self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)

@@ -7996,7 +7996,7 @@ KB = json.loads(r'''{
    "name": "GST and QST registration",
    "topic": "gst-qst",
    "url": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/registering-for-the-gst-and-qst/",
-   "when": "Mandatory above $30,000 of sales in four quarters; optional before",
+   "when": "Mandatory above $30,000 of sales in four quarters; optional before. QST from the first sale if you sell alcohol or tobacco",
    "who": "Revenu Québec (for both taxes)"
   },
   "heavyVehicle": {
@@ -8018,7 +8018,7 @@ KB = json.loads(r'''{
    "who": "Office de la protection du consommateur"
   },
   "mapaqRestaurant": {
-   "cost": "$367/yr (general preparation) or $283 (hot/cold holding) + $144 first-time file fee",
+   "cost": "$367/yr (general preparation), $283 (hot/cold holding) or $566 (buffet) + $144 first-time file fee",
    "fr": "Permis de restauration",
    "name": "MAPAQ restaurant permit",
    "topic": "food-permits",
@@ -8036,7 +8036,7 @@ KB = json.loads(r'''{
    "who": "MAPAQ, Service des permis"
   },
   "occupancy": {
-   "cost": "A few hundred dollars (varies by borough)",
+   "cost": "$100 to $972.25, set by your borough",
    "fr": "Certificat (permis) d'occupation",
    "name": "Certificate of occupancy",
    "topic": "occupancy-permit",
@@ -8045,7 +8045,7 @@ KB = json.loads(r'''{
    "who": "Your borough (arrondissement)"
   },
   "racj": {
-   "cost": "Several hundred dollars a year, by category",
+   "cost": "$289 to apply, then $688 a year plus $0.75 per seat; for a grocery $169, then $202 a year",
    "fr": "Permis d'alcool (RACJ)",
    "name": "Alcohol permit",
    "topic": "food-permits",
@@ -8063,7 +8063,7 @@ KB = json.loads(r'''{
    "who": "Régie du bâtiment du Québec"
   },
   "renovation": {
-   "cost": "Based on the value of the work",
+   "cost": "$9.80 per $1,000 of work, at least $491.70 for a business",
    "fr": "Permis de transformation",
    "name": "Renovation permit",
    "topic": "signs-renovations",
@@ -8072,7 +8072,7 @@ KB = json.loads(r'''{
    "who": "Your borough"
   },
   "req": {
-   "cost": "$41 (sole proprietor), $397 to incorporate",
+   "cost": "$41 (sole proprietor), $397 to incorporate; $42 and $410 from January 1, 2027",
    "fr": "Immatriculation au Registraire des entreprises",
    "name": "Enterprise registration (NEQ)",
    "topic": "register",
@@ -8081,7 +8081,7 @@ KB = json.loads(r'''{
    "who": "Registraire des entreprises du Québec"
   },
   "sign": {
-   "cost": "From about $150–$240 per sign + per m²",
+   "cost": "From $100 to $355 for one sign, by borough",
    "fr": "Permis d'enseigne commerciale",
    "name": "Commercial sign permit",
    "topic": "signs-renovations",

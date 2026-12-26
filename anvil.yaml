@@ -730,7 +730,7 @@ native_deps:
     <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
     <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
     <script defer src="_/theme/bb-shop.js?v=46573a7359"></script>
-    <script src="_/theme/bb-i18n.js?v=c5b1c5e7ad" data-fr="_/theme/bb-fr.js?v=179b914fa9" data-es="_/theme/bb-es.js?v=179b914fa9"></script>
+    <script src="_/theme/bb-i18n.js?v=c5b1c5e7ad" data-fr="_/theme/bb-fr.js?v=4cd4afefc7" data-es="_/theme/bb-es.js?v=a3dc911e65"></script>
     <script src="_/theme/legal-kit.js?v=90e96c70d4"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/businessbuddy.json and run seo.py, not here) -->
     <link rel="canonical" href="https://businessbuddy.yourupskill.com/">
@@ -790,7 +790,7 @@ native_deps:
     <link rel="stylesheet" href="_/theme/icons.css?v=bc8b153f60">
     <link rel="stylesheet" href="_/theme/app.css?v=cb605cb324">
     <script src="_/theme/app-kit.js?v=48958e0e98"></script>
-    <script src="_/theme/bb.js?v=be1f2cfad6"></script>
+    <script src="_/theme/bb.js?v=4bd148a128"></script>
     <link rel="stylesheet" href="_/theme/bb-nd.css?v=5d35b0ec95">
 package_name: Business_Buddy
 runtime_options:

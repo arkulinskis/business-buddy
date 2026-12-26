@@ -90,6 +90,8 @@ def main():
         print("     (anvil.yaml was updated with new asset hashes: commit it)")
     r = run([sys.executable, str(ROOT / "tools" / "testing" / "test_rules.py")], timeout=120)
     step("rules (permit path, dates, cash, letters, lease): " + (r.stdout.strip().splitlines() or ["?"])[-1], r.returncode == 0 and "ALL OK" in r.stdout, r.stdout + r.stderr)
+    r = run([sys.executable, str(ROOT / "tools" / "i18n.py")], timeout=300)
+    step("French and Spanish texts: " + (r.stdout.strip().splitlines() or ["?"])[-1], r.returncode == 0, r.stdout + r.stderr)
     r = run([sys.executable, str(ROOT / "tools" / "testing" / "test_server.py")], timeout=600)
     step("server tests: " + (r.stdout.strip().splitlines() or ["?"])[-1], r.returncode == 0 and "ALL OK" in r.stdout,
          (r.stdout + r.stderr)[-3000:])
