@@ -37,7 +37,9 @@ class StoryCard(StoryCardTemplate):
         if confirm(t("It is deleted at once, from the site and from our database."), title=t("Take this story back?"),
                    buttons=[(t("Cancel"), False), (t("Take it back"), True)], role="app-dialog") and state.call("take_back_story", self.item["id"]):
             state.toast(t("Your story is deleted."), "ok")
-            self.item["host"].load_mine()
+            host = self.item["host"]
+            host.load_public()   # a published one leaves the list above at once too
+            host.load_mine()
 
     @handle("approve", "click")
     def approve_click(self, **event_args):

@@ -13,9 +13,7 @@ class Stories(StoriesTemplate):
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
-        rows = (state.call_quiet("list_stories") or {}).get("stories") or []
-        self.list_panel.items = [dict(r, mine=False, host=self) for r in rows]
-        self.none.visible = not rows
+        self.load_public()
         me = state.me()
         self.form_part.visible = bool(me)
         self.guest_part.visible = not me
@@ -25,6 +23,11 @@ class Stories(StoriesTemplate):
             self.borough.items = [(t("Choose a borough"), "")] + [(b["name"], b["name"]) for b in official.BOROUGHS]
             self.shown_name.text = me.get("name") or ""
             self.load_mine()
+
+    def load_public(self):
+        rows = (state.call_quiet("list_stories") or {}).get("stories") or []
+        self.list_panel.items = [dict(r, mine=False, host=self) for r in rows]
+        self.none.visible = not rows
 
     def load_mine(self):
         r = state.call("my_stories") or {}
