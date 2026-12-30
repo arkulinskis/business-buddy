@@ -15,7 +15,7 @@ def also(user):
 
 TRACKS = [
     ("00-topics", "00-topics-7c9b472d", 0, "The Montréal topics in short", "en", 244, 1, "basics"),
-    ("01-permits", "01-permits-b563759e", 0, "Permits: who needs what", "en", 363, 0, "basics"),
+    ("01-permits", "01-permits-338aea5e", 0, "Permits: who needs what", "en", 395, 0, "basics"),
     ("guide-bakery", "guide-bakery-61a63022", 1, "Bakery", "en", 359, 0, "guide/bakery"),
     ("guide-cafe", "guide-cafe-b5f0a93e", 1, "Coffee shop", "en", 309, 0, "guide/cafe"),
     ("guide-food-truck", "guide-food-truck-61492888", 1, "Food truck", "en", 307, 0, "guide/food-truck"),
