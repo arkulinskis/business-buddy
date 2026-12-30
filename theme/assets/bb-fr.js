@@ -1,6 +1,7 @@
 /* French (Québec) texts of Business Buddy: exact English text -> French. Written with care, not yet read by a native speaker.
    Missing lines: python tools/i18n.py --list fr */
 window.BBL.dict = {
+"Listen to the course": "Écouter le cours",
 "$10 (basic) online exam": "10 $ (de base), examen en ligne",
 "$111.80 a year": "111,80 $ par année",
 "$149.25, plus a share of the land value": "149,25 $, plus une part de la valeur du terrain",

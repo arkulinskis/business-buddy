@@ -15,6 +15,7 @@ FREE = [
     "One launch plan with its budget and cash plan",
 ]
 PAID = [
+    "32 recordings: the course read aloud, 2 hours",
     "All ten letters in French, with explanations",
     "More than one launch plan",
     "Up to three versions of each cash plan, side by side",
