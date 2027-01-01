@@ -457,7 +457,7 @@ KB = json.loads(r'''{
      "https://montreal.ca/services/terrasse-commerciale-sur-le-domaine-public"
     ]
    ],
-   "money": "<p>A latte at $5.50 costs about <b>$1.00–1.40</b> in coffee, milk and cup. Margin is high per drink but volume is everything: at $5 margin per customer, $8,000 of monthly fixed costs means about <b>55 customers a day</b>, 6 days a week. Food and retail bags of beans raise the average ticket. Laptop campers lower turnover: plan seating and Wi-Fi accordingly.</p>",
+   "money": "<p>A latte at $5.50 costs about <b>$1.00–1.40</b> in coffee, milk and cup. Margin is high per drink but volume is everything: at $5 margin per customer, $8,000 of monthly fixed costs means about <b>62 customers a day</b>, 6 days a week. Food and retail bags of beans raise the average ticket. Laptop campers lower turnover: plan seating and Wi-Fi accordingly.</p>",
    "name": "Coffee shop",
    "permits": [
     "req",

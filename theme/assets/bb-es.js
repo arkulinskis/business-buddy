@@ -1,6 +1,7 @@
 /* Spanish texts of Business Buddy: exact English text -> Spanish. Written with care, not yet read by a native speaker.
    Missing lines: python tools/i18n.py --list es */
 window.BBL.dict = {
+"First principles": "Primeros principios",
 "Listen to the course": "Escuchar el curso",
 "$10 (basic) online exam": "$10 (básico), examen en línea",
 "$111.80 a year": "$111.80 al año",
