@@ -35,8 +35,8 @@ class Shell(ShellTemplate):
         self.tabbar.visible = page != "auth"
         self.classes["with-tabbar"] = page != "auth"
         self.menu.visible = False
-        state.set_attr(self.brand, "href", "#home" if me else "#landing")
-        state.set_attr(self.foot_brand, "href", "#home" if me else "#landing")
+        state.set_attr(self.brand, "href", "#landing")  # signed in too: the icon always opens the landing page
+        state.set_attr(self.foot_brand, "href", "#landing")  # signed in too: the icon always opens the landing page
         links = router.nav_links(page)
         self.nav_panel.items = links
         self.tab_panel.items = links[:4]
